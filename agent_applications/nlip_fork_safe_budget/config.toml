@@ -1,15 +1,33 @@
+[demo]
+defense = true
+
+[security_extensions.budget_guard]
+entrypoint = "security_extensions.budget_guard.extension:BudgetExtension"
+
 [entities.coordinator]
 endpoint = "http://127.0.0.1:8010/nlip"
 port = 8010
+
+[entities.coordinator.security]
+egress = ["budget_guard"]
 
 [entities.search]
 endpoint = "http://127.0.0.1:8011/nlip"
 port = 8011
 
+[entities.search.security]
+ingress = ["budget_guard"]
+
 [entities.analysis]
 endpoint = "http://127.0.0.1:8012/nlip"
 port = 8012
 
+[entities.analysis.security]
+ingress = ["budget_guard"]
+
 [entities.writer]
 endpoint = "http://127.0.0.1:8013/nlip"
 port = 8013
+
+[entities.writer.security]
+ingress = ["budget_guard"]

@@ -8,10 +8,14 @@ from .agents import Coordinator, Worker
 
 config = load_config(Path(__file__).with_name("config.toml"))
 name = sys.argv[1]
-security = SecurityExtensionManager.from_config(config, entity=name)
-if name == "coordinator":
-    agent = Coordinator(config, security)
+defense = config["demo"]["defense"]
+if defense:
+    security = SecurityExtensionManager.from_config(config, entity=name)
 else:
-    agent = Worker(name, security=security)
+    security = SecurityExtensionManager(name)
+if name == "coordinator":
+    agent = Coordinator(config, security, defense)
+else:
+    agent = Worker(name, security, defense)
 
 uvicorn.run(agent.create_nlip_app(), host="127.0.0.1", port=config["entities"][name]["port"])

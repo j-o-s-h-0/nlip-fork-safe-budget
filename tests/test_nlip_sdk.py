@@ -1,10 +1,8 @@
 import asyncio
-
 import httpx
 import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
-
 from nlip_examples.nlip_integration_examples._config import CONFIG
 from nlip_sdk import NLIPClient, NLIPMessage, NLIPServer, NLIPSession, load_config
 from nlip_sdk.nlip_client import client as client_module
@@ -16,7 +14,6 @@ def test_config_loader_rejects_empty_endpoints(tmp_path) -> None:
 
     with pytest.raises(ValueError, match="non-empty URL string"):
         load_config(config_path)
-
 
 def test_message_server_and_config() -> None:
     with pytest.raises(ValidationError):
@@ -100,7 +97,6 @@ def test_message_server_and_config() -> None:
     assert server.ended_ids == [server.session_ids[0], server.session_ids[2]]
 
     assert set(CONFIG["entities"]) == {"claude", "langchain"}
-
 
 def test_one_client_routes_to_multiple_destinations_and_isolates_tokens(
     monkeypatch: pytest.MonkeyPatch,

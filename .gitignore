@@ -8,3 +8,6 @@ __pycache__/
 .pytest_cache/
 build/
 *.egg-info/
+
+budget.sqlite3*
+.budget_secret

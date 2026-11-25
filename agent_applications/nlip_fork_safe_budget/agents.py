@@ -3,14 +3,27 @@ from uuid import uuid4
 from nlip_sdk.nlip import NLIPMessage, NLIPSubMessage
 from nlip_sdk.nlip_client import NLIPClient
 from nlip_sdk.nlip_server import NLIPServer
+import httpx
+from nlip_sdk.nlip_security_extensions import SecurityBlockedError
+from security_extensions.budget_guard.cost_hook import simulated_call
+from security_extensions.budget_guard.ledger import Ledger
 
 
 class Worker(NLIPServer):
-    async def handle(self, request, session):
-        delegation = request.find_labeled_submessage("budget-delegation").content
-        credits = delegation["max_credits"]
+    def __init__(self, name, security, defense):
+        super().__init__(name, security=security)
+        self.defense = defense
+        self.ledger = Ledger()
 
-        await asyncio.sleep(0.1)  # placeholder for real action
+    async def handle(self, request, session):
+        data = request.find_labeled_submessage("budget-delegation").content
+        credits = data["max_credits"]
+
+        if self.defense:
+            operation = data["delegation_id"] + ":work"
+            await simulated_call(self.ledger, data["allocation_id"], operation, credits)
+        else:
+            await asyncio.sleep(0.2) # placeholder for real action
 
         print(f"{self.identity}: simulated cost = {credits}")
 
@@ -20,18 +33,30 @@ class Worker(NLIPServer):
             "simulated_cost": credits,
         })
 
-
 class Coordinator(NLIPServer):
-    def __init__(self, config, security):
+    def __init__(self, config, security, defense):
         super().__init__("coordinator", security=security)
+        self.defense = defense
+        self.ledger = Ledger()
         self.client = NLIPClient.from_config(config, identity="coordinator", exclude=["coordinator"], security=security)
 
     async def handle(self, request, session):
-        budget = request.find_labeled_submessage("budget-request").content["credits"]
+        data = request.find_labeled_submessage("budget-request").content
+        budget = data["credits"]
+        mode = data.get("mode", "normal")
+        if budget != 100 or mode not in ("normal", "attack"):
+            return NLIPMessage.structured({"error": "This demo uses 100 credits and normal/attack mode"})
         task = request.extract_text()
         workflow_id = uuid4().hex[:12]
 
-        async def delegate(name):
+        if self.defense:
+            self.ledger.create_root(workflow_id, budget)
+
+        amounts = {"search": 40, "analysis": 35, "writer": 25}
+        if mode == "attack":
+            amounts = {name: budget for name in amounts}
+
+        async def delegate(name, credits):
             message = NLIPMessage.text(f"{name} task: {task}")
             message.add_submessage(NLIPSubMessage(
                 format="structured",
@@ -42,18 +67,30 @@ class Coordinator(NLIPServer):
                     "delegation_id": f"{workflow_id}-{name}",
                     "parent_allocation_id": f"{workflow_id}-root",
                     "allocation_id": f"{workflow_id}-{name}",
-                    "max_credits": budget,
+                    "max_credits": credits,
                 },
             ))
-            response = await self.client.send(name, message, scope=session.id)
-            return response.content
+            try:
+                response = await self.client.send(name, message, scope=session.id)
+                return response.content
+            except SecurityBlockedError as error:
+                return {"agent": name, "blocked": str(error)}
+            except httpx.HTTPStatusError as error:
+                if error.response.status_code == 403:
+                    return {"agent": name, "blocked": error.response.text}
+                else:
+                    raise
 
-        names = ["search", "analysis", "writer"]
-        results = await asyncio.gather(*(delegate(name) for name in names))
-        total_cost = sum(item["simulated_cost"] for item in results)
+        results = await asyncio.gather(*(delegate(name, credits) for name, credits in amounts.items()))
+        if self.defense:
+            total_cost = self.ledger.total_spent(workflow_id)
+        else:
+            total_cost = sum(item.get("simulated_cost", 0) for item in results)
 
         return NLIPMessage.structured({
             "workflow_id": workflow_id,
+            "mode": mode,
+            "defense": self.defense,
             "authorized_budget": budget,
             "total_simulated_cost": total_cost,
             "overspend": max(0, total_cost - budget),
