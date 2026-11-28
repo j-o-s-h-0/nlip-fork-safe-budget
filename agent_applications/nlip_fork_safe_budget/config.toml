@@ -1,5 +1,6 @@
 [demo]
 defense = true
+require_auth = true
 
 [security_extensions.budget_guard]
 entrypoint = "security_extensions.budget_guard.extension:BudgetExtension"

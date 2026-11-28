@@ -7,6 +7,7 @@ import httpx
 from nlip_sdk.nlip_security_extensions import SecurityBlockedError
 from security_extensions.budget_guard.cost_hook import simulated_call
 from security_extensions.budget_guard.ledger import Ledger
+from .auth import AuthError, AuthStore, verify_request
 
 
 class Worker(NLIPServer):
@@ -38,19 +39,35 @@ class Coordinator(NLIPServer):
         super().__init__("coordinator", security=security)
         self.defense = defense
         self.ledger = Ledger()
+        self.require_auth = config["demo"].get("require_auth", False)
+        self.auth_store = AuthStore(self.ledger) if self.require_auth else None
         self.client = NLIPClient.from_config(config, identity="coordinator", exclude=["coordinator"], security=security)
 
     async def handle(self, request, session):
-        data = request.find_labeled_submessage("budget-request").content
-        budget = data["credits"]
+        part = request.find_labeled_submessage("budget-request")
+        if part is None or not isinstance(part.content, dict):
+            return NLIPMessage.structured({"error": "Missing budget request"})
+        data = part.content
+        budget = data.get("credits")
         mode = data.get("mode", "normal")
         if budget != 100 or mode not in ("normal", "attack"):
             return NLIPMessage.structured({"error": "This demo uses 100 credits and normal/attack mode"})
+
+        if self.require_auth:
+            try:
+                user_id = verify_request(request, self.auth_store)
+            except AuthError as error:
+                return NLIPMessage.structured({"error": str(error)})
+        else:
+            user_id = "demo"
+
         task = request.extract_text()
         workflow_id = uuid4().hex[:12]
 
         if self.defense:
             self.ledger.create_root(workflow_id, budget)
+            if self.require_auth:
+                self.auth_store.record_workflow(workflow_id, user_id)
 
         amounts = {"search": 40, "analysis": 35, "writer": 25}
         if mode == "attack":
@@ -91,6 +108,7 @@ class Coordinator(NLIPServer):
             "workflow_id": workflow_id,
             "mode": mode,
             "defense": self.defense,
+            "authenticated": self.require_auth,
             "authorized_budget": budget,
             "total_simulated_cost": total_cost,
             "overspend": max(0, total_cost - budget),
