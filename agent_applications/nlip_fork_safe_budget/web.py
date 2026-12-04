@@ -51,6 +51,8 @@ def create_app():
                     <select name="mode">
                         <option value="normal">Normal: 40 + 35 + 25</option>
                         <option value="attack">Attack: 100 + 100 + 100</option>
+                        <option value="nested">Nested: Search delegates 20 to Analysis</option>
+                        <option value="nested_attack">Nested attack: Search tries to delegate 30</option>
                     </select>
                 </p>
                 <button type="submit">Run NLIP workflow</button>
@@ -91,7 +93,7 @@ def create_app():
         form = parse_qs(body.decode("utf-8"), keep_blank_values=True)
         task = form.get("task", [""])[0].strip()
         mode = form.get("mode", ["normal"])[0]
-        if not task or len(task) > 500 or mode not in ("normal", "attack"):
+        if not task or len(task) > 500 or mode not in ("normal", "attack", "nested", "nested_attack"):
             return HTMLResponse("Invalid task or mode", status_code=400)
 
         message = NLIPMessage.text(task)

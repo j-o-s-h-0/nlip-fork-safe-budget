@@ -16,6 +16,6 @@ else:
 if name == "coordinator":
     agent = Coordinator(config, security, defense)
 else:
-    agent = Worker(name, security, defense)
+    agent = Worker(name, security, defense, config)
 
 uvicorn.run(agent.create_nlip_app(), host="127.0.0.1", port=config["entities"][name]["port"])

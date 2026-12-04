@@ -18,6 +18,7 @@ port = 8011
 
 [entities.search.security]
 ingress = ["budget_guard"]
+egress = ["budget_guard"]
 
 [entities.analysis]
 endpoint = "http://127.0.0.1:8012/nlip"
