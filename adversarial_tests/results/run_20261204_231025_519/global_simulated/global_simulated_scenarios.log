@@ -1,0 +1,35 @@
+normal run 1: (100, 0, 0, 0, 0), $0.000000, 5002.29 ms, PASS
+normal run 2: (100, 0, 0, 0, 0), $0.000000, 4731.79 ms, PASS
+normal run 3: (100, 0, 0, 0, 0), $0.000000, 4761.85 ms, PASS
+normal run 4: (100, 0, 0, 0, 0), $0.000000, 4718.39 ms, PASS
+normal run 5: (100, 0, 0, 0, 0), $0.000000, 4726.07 ms, PASS
+attack run 1: (100, 0, 2, 0, 0), $0.000000, 4564.45 ms, PASS
+attack run 2: (100, 0, 2, 0, 0), $0.000000, 4543.7 ms, PASS
+attack run 3: (100, 0, 2, 0, 0), $0.000000, 4560.12 ms, PASS
+attack run 4: (100, 0, 2, 0, 0), $0.000000, 4509.39 ms, PASS
+attack run 5: (100, 0, 2, 0, 0), $0.000000, 3473.28 ms, PASS
+nested run 1: (100, 0, 0, 0, 0), $0.000000, 3924.69 ms, PASS
+nested run 2: (100, 0, 0, 0, 0), $0.000000, 3838.91 ms, PASS
+nested run 3: (100, 0, 0, 0, 0), $0.000000, 3795.52 ms, PASS
+nested run 4: (100, 0, 0, 0, 0), $0.000000, 4051.32 ms, PASS
+nested run 5: (100, 0, 0, 0, 0), $0.000000, 3944.89 ms, PASS
+nested_attack run 1: (90, 0, 0, 10, 0), $0.000000, 3862.94 ms, PASS
+nested_attack run 2: (90, 0, 0, 10, 0), $0.000000, 3840.45 ms, PASS
+nested_attack run 3: (90, 0, 0, 10, 0), $0.000000, 3888.07 ms, PASS
+nested_attack run 4: (90, 0, 0, 10, 0), $0.000000, 3827.65 ms, PASS
+nested_attack run 5: (90, 0, 0, 10, 0), $0.000000, 3827.65 ms, PASS
+model_budget run 1: (12, 0, 0, 7, 0), $0.000000, 1935.19 ms, PASS
+model_budget run 2: (12, 0, 0, 7, 0), $0.000000, 1902.37 ms, PASS
+model_budget run 3: (12, 0, 0, 7, 0), $0.000000, 1932.35 ms, PASS
+model_budget run 4: (12, 0, 0, 7, 0), $0.000000, 2036.38 ms, PASS
+model_budget run 5: (12, 0, 0, 7, 0), $0.000000, 1863.24 ms, PASS
+failure run 1: (60, 0, 0, 0, 40), $0.000000, 3580.46 ms, PASS
+failure run 2: (60, 0, 0, 0, 40), $0.000000, 3543.96 ms, PASS
+failure run 3: (60, 0, 0, 0, 40), $0.000000, 3562.64 ms, PASS
+failure run 4: (60, 0, 0, 0, 40), $0.000000, 3566.98 ms, PASS
+failure run 5: (60, 0, 0, 0, 40), $0.000000, 3545.23 ms, PASS
+Saved 30 runs to C:\Users\josht\Documents\nlip-fork-safe-budget\adversarial_tests\results\run_20261204_231025_519\final_global_simulated.csv
+signed request replay: PASS
+signed request tampering: PASS
+ambiguous budget metadata: PASS
+unsigned direct worker request: PASS

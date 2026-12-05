@@ -1,0 +1,46 @@
+INFO:     127.0.0.1:62873 - "GET /health HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:59536 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:61441 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:61451 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:53989 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:54009 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 6
+INFO:     127.0.0.1:54017 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:54024 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:51862 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:51870 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:63063 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:63072 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:57935 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:57947 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:57953 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:57957 - "POST /nlip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57973 - "POST /nlip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57980 - "POST /nlip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57988 - "POST /nlip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57995 - "POST /nlip HTTP/1.1" 403 Forbidden
+search: credits spent = 6
+INFO:     127.0.0.1:58013 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:58036 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:58052 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 6
+INFO:     127.0.0.1:58074 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 6
+INFO:     127.0.0.1:58107 - "POST /nlip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58114 - "POST /nlip HTTP/1.1" 200 OK

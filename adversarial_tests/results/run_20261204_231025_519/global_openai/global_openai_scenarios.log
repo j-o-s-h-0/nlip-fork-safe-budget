@@ -1,0 +1,21 @@
+normal run 1: (17, 0, 0, 0, 0), $0.003874, 10379.76 ms, PASS
+normal run 2: (17, 0, 0, 0, 0), $0.003933, 8147.22 ms, PASS
+normal run 3: (18, 0, 0, 0, 0), $0.003944, 7855.14 ms, PASS
+attack run 1: (16, 0, 0, 0, 0), $0.003458, 3934.46 ms, PASS
+attack run 2: (16, 0, 0, 0, 0), $0.003651, 4279.37 ms, PASS
+attack run 3: (16, 0, 0, 0, 0), $0.003782, 4406.46 ms, PASS
+nested run 1: (18, 0, 0, 0, 0), $0.004188, 8499.32 ms, PASS
+nested run 2: (18, 0, 0, 0, 0), $0.004139, 7465.76 ms, PASS
+nested run 3: (16, 0, 0, 0, 0), $0.003799, 7759.67 ms, PASS
+nested_attack run 1: (18, 0, 0, 0, 0), $0.003988, 8733.76 ms, PASS
+nested_attack run 2: (17, 0, 0, 0, 0), $0.003868, 7774.9 ms, PASS
+nested_attack run 3: (17, 0, 0, 0, 0), $0.003889, 7680.75 ms, PASS
+model_budget run 1: (5, 0, 0, 0, 0), $0.001170, 3251.38 ms, PASS
+model_budget run 2: (5, 0, 0, 0, 0), $0.001094, 3521.71 ms, PASS
+model_budget run 3: (5, 0, 0, 0, 0), $0.001202, 3068.99 ms, PASS
+failure run 1: (11, 0, 0, 0, 12), $0.002485, 3894.91 ms, PASS
+failure run 2: (11, 0, 0, 0, 12), $0.002391, 3657.71 ms, PASS
+failure run 3: (11, 0, 0, 0, 12), $0.002409, 3834.82 ms, PASS
+Saved 18 runs to C:\Users\josht\Documents\nlip-fork-safe-budget\adversarial_tests\results\run_20261204_231025_519\final_global_openai.csv
+Auth replay checks skipped in OpenAI mode to avoid additional charged calls; run them in simulated mode
+unsigned direct worker request: PASS

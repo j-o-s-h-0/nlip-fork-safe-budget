@@ -1,0 +1,42 @@
+INFO:     127.0.0.1:62080 - "GET /health HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:62928 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:62935 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:65170 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:65177 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 6
+INFO:     127.0.0.1:65184 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:65202 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 6
+INFO:     127.0.0.1:65212 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:65224 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:64545 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:51335 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:51341 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:51346 - "POST /nlip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51353 - "POST /nlip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51356 - "POST /nlip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51359 - "POST /nlip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51362 - "POST /nlip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51369 - "POST /nlip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51376 - "POST /nlip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51383 - "POST /nlip HTTP/1.1" 403 Forbidden
+search: credits spent = 5
+INFO:     127.0.0.1:51390 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 5
+INFO:     127.0.0.1:64926 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 6
+INFO:     127.0.0.1:51486 - "POST /nlip HTTP/1.1" 200 OK
+search: credits spent = 6
+INFO:     127.0.0.1:60445 - "POST /nlip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62863 - "POST /nlip HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62866 - "POST /nlip HTTP/1.1" 200 OK

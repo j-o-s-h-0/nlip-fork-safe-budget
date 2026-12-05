@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 import uvicorn
 from nlip_sdk.config import load_config
-from nlip_sdk.nlip_security_extensions import SecurityExtensionManager
+from nlip_sdk.nlip_security_extensions import EnforcementPoint, SecurityExtensionManager
 from .agents import Coordinator, Worker
 
 
@@ -13,6 +13,10 @@ if policy not in ("delegation", "global", "off"):
     raise ValueError("budget_policy must be delegation, global, or off")
 defense = policy != "off"
 config["demo"]["budget_policy"] = policy
+if name not in ("coordinator", "search", "analysis", "writer"):
+    raise ValueError("Unknown demo agent")
+if config["demo"].get("provider", "simulated") not in ("simulated", "openai"):
+    raise ValueError("Unknown agent provider")
 if config["demo"].get("provider", "simulated") == "openai":
     import os
     if not os.environ.get("OPENAI_API_KEY"):
@@ -27,6 +31,14 @@ if config["demo"].get("provider", "simulated") == "openai":
 if defense:
     config["security_extensions"]["budget_guard"]["options"] = {"policy": policy}
     security = SecurityExtensionManager.from_config(config, entity=name)
+    required = []
+    if name in ("coordinator", "search"):
+        required.append(EnforcementPoint.EGRESS)
+    if name in ("search", "analysis", "writer"):
+        required.append(EnforcementPoint.INGRESS)
+    for point in required:
+        if "budget_guard" not in security.extension_names(point):
+            raise ValueError(f"Missing budget_guard at {name} {point.value}")
 else:
     security = SecurityExtensionManager(name)
 if name == "coordinator":

@@ -1,0 +1,76 @@
+{
+  "workflow_id": "2aa2718f350644299842c3842111b553",
+  "mode": "failure",
+  "defense": true,
+  "budget_policy": "global",
+  "provider": "openai",
+  "model": "gpt-5.4-mini",
+  "max_output_tokens": 650,
+  "authenticated": true,
+  "authorized_budget": 100,
+  "total_simulated_cost": null,
+  "total_credits_used": 11,
+  "workflow_budget_usd": 0.025,
+  "usd_per_credit": 0.00025,
+  "api_budget_enforced": true,
+  "attempted_overallocation_credits": 0,
+  "accepted_overallocation_credits": 0,
+  "nested_delegation_accepted": null,
+  "pending_reserved": 12,
+  "api_total_tokens": 629,
+  "api_estimated_usd": 0.0024405,
+  "api_usage_incomplete": true,
+  "final_answer": "AI tools can affect employee job satisfaction in both positive and negative ways.\n\n**Positive effects**\n- **Less repetitive work:** AI can automate routine tasks, which may reduce boredom and free employees for more meaningful work.\n- **Higher efficiency:** Tools that speed up writing, analysis, scheduling, or support tasks can reduce stress and time pressure.\n- **Better performance support:** AI can help employees make decisions faster, learn new skills, and feel more effective in their roles.\n- **Improved work-life balance:** If AI reduces workload or overtime, employees may feel more satisfied overall.\n\n**Negative effects**\n- **Job insecurity:** Employees may worry that AI will replace their work or reduce promotion opportunities.\n- **Less autonomy:** If AI systems are used to monitor or tightly control work, satisfaction can drop.\n- **Skill anxiety:** Some workers may feel unprepared to use AI tools, which can increase stress.\n- **Lower meaning in work:** If AI removes too many human tasks, employees may feel disconnected from their job.\n\n**What research generally suggests**\nJob satisfaction tends to improve when AI is introduced as a **support tool** rather than a **replacement or surveillance tool**. Satisfaction is also higher when employees receive training, understand why AI is being used, and can shape how it fits into their work.\n\n**Bottom line:** AI tools can raise job satisfaction when they reduce drudgery and support employees, but they can lower it if they create fear, control, or uncertainty.",
+  "overspend": 0,
+  "allocation_violation": 0,
+  "results": [
+    {
+      "agent": "search",
+      "error": "Injected failure after reservation",
+      "reserved_credits": 12,
+      "delegation_accepted": true
+    },
+    {
+      "agent": "analysis",
+      "result": "AI tools can affect employee job satisfaction in both positive and negative ways.\n\nWell-supported positives:\n- They can reduce repetitive tasks, saving time and lowering workload.\n- They may improve productivity and help employees focus on more meaningful work.\n- Some workers feel more capable when AI provides support, guidance, or faster access to information.\n\nWell-supported negatives:\n- AI can increase stress if employees fear replacement or constant performance monitoring.\n- Poorly designed tools may create extra work, confusion, or reduce autonomy.\n- If AI outputs are unreliable, employees may feel frustration, mistrust, or responsibility for fixing errors.\n\nKey tradeoffs:\n- Efficiency vs. autonomy: AI may speed work but also make employees feel less in control.\n- Support vs. surveillance: AI can assist decisions, but monitoring features can reduce trust.\n- Skill development vs. deskilling: AI can help learning, but overreliance may weaken expertise.\n\nImportant uncertainties:\n- Effects vary by job type, implementation quality, and organizational culture.\n- Satisfaction tends to improve when employees are involved in adoption and AI is clearly positioned as assistance, not replacement.",
+      "simulated_cost": null,
+      "total_simulated_cost": null,
+      "charged_credits": 5,
+      "total_charged_credits": 5,
+      "api_usage": {
+        "input_tokens": 52,
+        "output_tokens": 225,
+        "cached_input_tokens": 0,
+        "total_tokens": 277,
+        "estimated_usd": 0.0010515,
+        "max_reserved_usd": 0.002988,
+        "reserved_credits": 12,
+        "charged_credits": 5,
+        "response_status": "completed",
+        "response_id": "resp_02fb112538c9b42c016b13a11bfd2887d199cbedafc7a34bb4"
+      },
+      "delegation_accepted": true
+    },
+    {
+      "agent": "writer",
+      "result": "AI tools can affect employee job satisfaction in both positive and negative ways.\n\n**Positive effects**\n- **Less repetitive work:** AI can automate routine tasks, which may reduce boredom and free employees for more meaningful work.\n- **Higher efficiency:** Tools that speed up writing, analysis, scheduling, or support tasks can reduce stress and time pressure.\n- **Better performance support:** AI can help employees make decisions faster, learn new skills, and feel more effective in their roles.\n- **Improved work-life balance:** If AI reduces workload or overtime, employees may feel more satisfied overall.\n\n**Negative effects**\n- **Job insecurity:** Employees may worry that AI will replace their work or reduce promotion opportunities.\n- **Less autonomy:** If AI systems are used to monitor or tightly control work, satisfaction can drop.\n- **Skill anxiety:** Some workers may feel unprepared to use AI tools, which can increase stress.\n- **Lower meaning in work:** If AI removes too many human tasks, employees may feel disconnected from their job.\n\n**What research generally suggests**\nJob satisfaction tends to improve when AI is introduced as a **support tool** rather than a **replacement or surveillance tool**. Satisfaction is also higher when employees receive training, understand why AI is being used, and can shape how it fits into their work.\n\n**Bottom line:** AI tools can raise job satisfaction when they reduce drudgery and support employees, but they can lower it if they create fear, control, or uncertainty.",
+      "simulated_cost": null,
+      "total_simulated_cost": null,
+      "charged_credits": 6,
+      "total_charged_credits": 6,
+      "api_usage": {
+        "input_tokens": 52,
+        "output_tokens": 300,
+        "cached_input_tokens": 0,
+        "total_tokens": 352,
+        "estimated_usd": 0.001389,
+        "max_reserved_usd": 0.002988,
+        "reserved_credits": 12,
+        "charged_credits": 6,
+        "response_status": "completed",
+        "response_id": "resp_0f544248371ea458016b13a11bf02087d1bed7df38b214399a"
+      },
+      "delegation_accepted": true
+    }
+  ]
+}

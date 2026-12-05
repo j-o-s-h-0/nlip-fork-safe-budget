@@ -1,4 +1,5 @@
 import sqlite3
+import json
 from contextlib import closing, contextmanager
 from pathlib import Path
 
@@ -42,6 +43,11 @@ class Ledger:
                     maximum INTEGER NOT NULL,
                     actual INTEGER,
                     status TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS billing_discrepancies (
+                    operation TEXT PRIMARY KEY,
+                    usage TEXT NOT NULL,
+                    reason TEXT NOT NULL
                 );
                 CREATE TABLE IF NOT EXISTS global_delegations (
                     id TEXT PRIMARY KEY,
@@ -245,3 +251,22 @@ class Ledger:
                 "SELECT maximum FROM operations WHERE id=? AND status='reserved'", (operation,),
             ).fetchone()
             return row[0] if row else 0
+
+    def delegation_delivered(self, delegation, policy):
+        table = "global_delegations" if policy == "global" else "delegations"
+        with closing(sqlite3.connect(self.path, timeout=10)) as db:
+            row = db.execute(f"SELECT delivered FROM {table} WHERE id=?", (delegation,)).fetchone()
+            return bool(row and row[0])
+
+    def record_billing_discrepancy(self, operation, usage, reason):
+        with self.transaction() as db:
+            db.execute("INSERT INTO billing_discrepancies (operation, usage, reason) VALUES (?, ?, ?)", (operation, json.dumps(usage), reason))
+
+    def billing_discrepancies(self, workflow=None):
+        with closing(sqlite3.connect(self.path, timeout=10)) as db:
+            query = "SELECT b.operation, b.usage, b.reason FROM billing_discrepancies b JOIN operations o ON o.id=b.operation JOIN allocations a ON a.id=o.allocation"
+            if workflow is None:
+                rows = db.execute(query + " ORDER BY b.operation").fetchall()
+            else:
+                rows = db.execute(query + " WHERE a.workflow=? ORDER BY b.operation", (workflow,)).fetchall()
+        return [{"operation": row[0], "usage": json.loads(row[1]), "reason": row[2]} for row in rows]

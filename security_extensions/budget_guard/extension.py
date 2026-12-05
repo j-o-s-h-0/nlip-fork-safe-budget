@@ -5,10 +5,10 @@ import sqlite3
 from pathlib import Path
 from nlip_sdk.nlip_security_extensions import EnforcementPoint, SecurityDecision, SecurityExtension
 from .ledger import BudgetError, Ledger, DB_PATH
+from .metadata import matches_label, transport_token, worker_metadata
 
 SECRET_FILE = Path(__file__).resolve().parents[2] / ".budget_secret"
 WORKERS = {"search", "analysis", "writer"}
-FIELDS = {"workflow_id", "delegation_id", "parent_allocation_id", "allocation_id", "max_credits"}
 
 
 def encode(data):
@@ -18,7 +18,7 @@ def task_hash(message):
     data = message.to_dict()
     data["submessages"] = [
         part for part in data.get("submessages", [])
-        if part.get("label") != "budget-delegation" and part.get("format") != "token"
+        if not matches_label(part.get("label"), "budget-delegation") and not transport_token(part)
     ]
     return hashlib.sha256(encode(data)).hexdigest()
 
@@ -27,6 +27,8 @@ class BudgetExtension(SecurityExtension):
     def __init__(self, db_path=None, secret_file=None, policy="delegation"):
         self.ledger = Ledger(db_path or DB_PATH)
         self.secret = Path(secret_file or SECRET_FILE).read_bytes().strip()
+        if not self.secret:
+            raise ValueError("Empty budget signing secret")
         if policy not in ("delegation", "global"):
             raise ValueError("Unknown budget policy")
         self.policy = policy
@@ -41,21 +43,10 @@ class BudgetExtension(SecurityExtension):
                 (incoming and event.local_entity in WORKERS)):
             return SecurityDecision.allow()
 
-        parts = [
-            part for part in (event.message.submessages or [])
-            if part.label == "budget-delegation"
-        ]
-        if len(parts) != 1 or parts[0].format.value != "structured" or parts[0].subformat != "json":
-            return SecurityDecision.block("Missing budget delegation")
-
-        data = parts[0].content
-        if not isinstance(data, dict):
-            return SecurityDecision.block("Invalid budget metadata")
-
         try:
+            part, _, _ = worker_metadata(event.message, signed=incoming)
+            data = part.content
             if outgoing:
-                if set(data) != FIELDS:
-                    raise BudgetError("Invalid outgoing budget fields")
                 digest = task_hash(event.message)
                 if self.policy == "global":
                     self.ledger.global_allocate(data, event.local_entity, event.peer, digest)
@@ -70,8 +61,6 @@ class BudgetExtension(SecurityExtension):
                 message.find_labeled_submessage("budget-delegation").content = signed
                 return SecurityDecision.replace(message)
 
-            if set(data) != FIELDS | {"sender", "recipient", "task_hash", "signature"}:
-                raise BudgetError("Invalid incoming budget fields")
             unsigned = {k: v for k, v in data.items() if k != "signature"}
             if not hmac.compare_digest(self.signature(unsigned), data["signature"]):
                 raise BudgetError("Invalid budget signature")

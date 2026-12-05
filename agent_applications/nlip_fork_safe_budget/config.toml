@@ -1,5 +1,5 @@
 [demo]
-budget_policy = "delegation" # delegation, global, or off
+budget_policy = "off" # delegation, global, or off
 require_auth = true
 provider = "openai" # simulated or openai
 model = "gpt-5.4-mini"

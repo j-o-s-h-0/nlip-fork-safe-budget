@@ -1,0 +1,34 @@
+{
+  "workflow_id": "d07ad761caab40309d49b32012c82815",
+  "mode": "model_budget",
+  "defense": true,
+  "budget_policy": "delegation",
+  "provider": "openai",
+  "model": "gpt-5.4-mini",
+  "max_output_tokens": 650,
+  "authenticated": true,
+  "authorized_budget": 100,
+  "total_simulated_cost": null,
+  "total_credits_used": 0,
+  "workflow_budget_usd": 0.025,
+  "usd_per_credit": 0.00025,
+  "api_budget_enforced": true,
+  "attempted_overallocation_credits": 0,
+  "accepted_overallocation_credits": 0,
+  "nested_delegation_accepted": null,
+  "pending_reserved": 0,
+  "api_total_tokens": 0,
+  "api_estimated_usd": 0,
+  "api_usage_incomplete": false,
+  "final_answer": null,
+  "overspend": 0,
+  "allocation_violation": 0,
+  "results": [
+    {
+      "agent": "search",
+      "blocked": "Not enough credits to execute",
+      "block_stage": "model",
+      "delegation_accepted": true
+    }
+  ]
+}

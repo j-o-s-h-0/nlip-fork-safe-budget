@@ -1,0 +1,40 @@
+Run: 20261204_231025_519
+OS: Microsoft Windows NT 10.0.26200.0
+Logical CPUs: 20
+Simulated repetitions per scenario: 5
+Live repetitions per scenario: 3
+Benchmark repetitions per policy: 50
+Web tests: real HTTP requests with a locally signed test session; Google login is a separate optional manual test.
+Stress tests use simulated provider. Existing database and secrets are preserved. The reservation log may include older operations.
+Commit: 3d6c2603f976066de08354c78b11b8951e7f537f
+Working tree status:
+ M README.md
+ M adversarial_tests/plot_results.py
+ M adversarial_tests/reservations.py
+ D adversarial_tests/results/phase5_delegation_simulated.csv
+ D adversarial_tests/results/phase5_global_simulated.csv
+ D adversarial_tests/results/phase5_guard_benchmark.csv
+ D adversarial_tests/results/phase5_latency.png
+ D adversarial_tests/results/phase5_off_simulated.csv
+ M adversarial_tests/run_scenarios.py
+ M adversarial_tests/stress.py
+ M adversarial_tests/summarize.py
+ M agent_applications/nlip_fork_safe_budget/agents.py
+ M agent_applications/nlip_fork_safe_budget/auth.py
+ M agent_applications/nlip_fork_safe_budget/config.toml
+ M agent_applications/nlip_fork_safe_budget/run.py
+ M agent_applications/nlip_fork_safe_budget/web.py
+ M pyproject.toml
+ M security_extensions/budget_guard/extension.py
+ M security_extensions/budget_guard/ledger.py
+ M security_extensions/budget_guard/llm_hook.py
+ M tests/test_api_budget_evaluation.py
+ M tests/test_evaluation_expected.py
+ M tests/test_llm_hook.py
+?? adversarial_tests/results/run_20261204_221213_717.zip
+?? adversarial_tests/results/run_20261204_221213_717/
+?? agent_applications/nlip_fork_safe_budget/README.md
+?? agent_applications/nlip_fork_safe_budget/setup_demo.py
+?? run_all_nlip_tests.ps1
+?? security_extensions/budget_guard/metadata.py
+?? tests/test_metadata_security.py

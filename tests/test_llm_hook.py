@@ -26,7 +26,7 @@ def fake_openai(monkeypatch, input_count=100, input_used=90, output_used=100, ca
                 total_tokens=input_used + output_used,
                 input_tokens_details=SimpleNamespace(cached_tokens=cached),
             )
-            return SimpleNamespace(output_text=output_text, status=status, usage=usage)
+            return SimpleNamespace(output_text=output_text, status=status, usage=usage, id="resp_test")
 
     class FakeClient:
         def __init__(self, **kwargs):
@@ -76,6 +76,7 @@ def test_actual_token_charge_and_refund(tmp_path, monkeypatch):
     assert calls[2][1]["input"] == "Analyze this"
     assert calls[2][1]["max_output_tokens"] == 650
     assert calls[2][1]["store"] is False
+    assert calls[2][1]["service_tier"] == "default"
     assert calls[0][1]["max_retries"] == 0
 
 def test_cached_usage_is_cheaper(tmp_path, monkeypatch):
@@ -109,10 +110,15 @@ def test_actual_usage_exceeds_count_is_not_refunded(tmp_path, monkeypatch):
     fake_openai(monkeypatch, input_count=100, input_used=200, output_used=100)
     ledger = Ledger(tmp_path / "test.db")
     ledger.create_root("wf", 100)
-    with pytest.raises(UncertainCallError):
+    with pytest.raises(UncertainCallError) as error:
         asyncio.run(agent_call(ledger, "wf-root", "op1", 40, "search", "Test", provider="openai"))
     assert ledger.total_spent("wf") == 0
     assert ledger.total_reserved("wf") > 0
+    assert error.value.usage["response_id"] == "resp_test"
+    assert error.value.usage["input_tokens"] == 200
+    records = ledger.billing_discrepancies("wf")
+    assert len(records) == 1
+    assert records[0]["usage"] == error.value.usage
 
 def test_credit_rounding_and_unknown_prices():
     assert usd_to_credits("0.00026", "0.00025") == 2

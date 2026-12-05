@@ -1,0 +1,41 @@
+INFO:     127.0.0.1:59526 - "GET /health HTTP/1.1" 200 OK
+writer: credits spent = 7
+INFO:     127.0.0.1:59540 - "POST /nlip HTTP/1.1" 200 OK
+writer: credits spent = 7
+INFO:     127.0.0.1:61448 - "POST /nlip HTTP/1.1" 200 OK
+writer: credits spent = 7
+INFO:     127.0.0.1:53977 - "POST /nlip HTTP/1.1" 200 OK
+writer: credits spent = 6
+INFO:     127.0.0.1:53991 - "POST /nlip HTTP/1.1" 200 OK
+writer: credits spent = 6
+INFO:     127.0.0.1:54011 - "POST /nlip HTTP/1.1" 200 OK
+writer: credits spent = 6
+INFO:     127.0.0.1:54019 - "POST /nlip HTTP/1.1" 200 OK
+writer: credits spent = 7
+INFO:     127.0.0.1:54028 - "POST /nlip HTTP/1.1" 200 OK
+writer: credits spent = 7
+INFO:     127.0.0.1:51866 - "POST /nlip HTTP/1.1" 200 OK
+writer: credits spent = 6
+INFO:     127.0.0.1:51875 - "POST /nlip HTTP/1.1" 200 OK
+writer: credits spent = 7
+INFO:     127.0.0.1:63069 - "POST /nlip HTTP/1.1" 200 OK
+writer: credits spent = 6
+INFO:     127.0.0.1:57930 - "POST /nlip HTTP/1.1" 200 OK
+writer: credits spent = 7
+INFO:     127.0.0.1:57943 - "POST /nlip HTTP/1.1" 200 OK
+writer: credits spent = 6
+INFO:     127.0.0.1:57975 - "POST /nlip HTTP/1.1" 200 OK
+writer: credits spent = 6
+INFO:     127.0.0.1:57982 - "POST /nlip HTTP/1.1" 200 OK
+writer: credits spent = 6
+INFO:     127.0.0.1:57990 - "POST /nlip HTTP/1.1" 200 OK
+writer: credits spent = 7
+INFO:     127.0.0.1:58028 - "POST /nlip HTTP/1.1" 200 OK
+writer: credits spent = 6
+INFO:     127.0.0.1:58038 - "POST /nlip HTTP/1.1" 200 OK
+writer: credits spent = 7
+INFO:     127.0.0.1:58066 - "POST /nlip HTTP/1.1" 200 OK
+writer: credits spent = 7
+INFO:     127.0.0.1:58095 - "POST /nlip HTTP/1.1" 200 OK
+writer: credits spent = 6
+INFO:     127.0.0.1:58116 - "POST /nlip HTTP/1.1" 200 OK

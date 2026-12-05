@@ -1,0 +1,4 @@
+Saved 10 runs to C:\Users\josht\Documents\nlip-fork-safe-budget\adversarial_tests\results\run_20261204_231025_519\stress_global_attack_10.csv
+Policy: global, workflows: 10, mode: attack
+Average latency: 29496.7 ms; median: 29485.6 ms
+Unexpected results: 0

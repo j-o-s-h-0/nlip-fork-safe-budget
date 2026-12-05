@@ -1,4 +1,5 @@
 import argparse
+import json
 from security_extensions.budget_guard.ledger import Ledger
 
 
@@ -19,6 +20,9 @@ def main():
     else:
         for row in ledger.pending_operations(args.workflow):
             print(f"{row['operation']} | allocation={row['allocation']} | reserved={row['reserved']}")
+        for row in ledger.billing_discrepancies(args.workflow):
+            print("Billing discrepancy (external reconciliation required):")
+            print(json.dumps(row, indent=2))
 
 
 if __name__ == "__main__":

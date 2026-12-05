@@ -8,16 +8,17 @@ from statistics import mean, median
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("directory", nargs="?", default="adversarial_tests/results")
+    parser.add_argument("--prefix", default="final", choices=("phase5", "final"))
     args = parser.parse_args()
 
     groups = defaultdict(list)
-    for path in Path(args.directory).glob("phase5_*_simulated.csv"):
+    for path in Path(args.directory).glob(f"{args.prefix}_*_simulated.csv"):
         with path.open(newline="", encoding="utf-8") as file:
             for row in csv.DictReader(file):
                 groups[(row["policy"], row["mode"])].append(row)
 
     if not groups:
-        raise SystemExit("No simulated Phase 5 CSVs found")
+        raise SystemExit("No matching simulated CSVs found")
     print("| Policy | Scenario | Runs | Mean ms | Median ms | Blocked | Allocation violation | Pass rate |")
     print("|---|---|---:|---:|---:|---:|---:|---:|")
     for (policy, mode), rows in sorted(groups.items()):

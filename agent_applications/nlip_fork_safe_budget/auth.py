@@ -4,8 +4,10 @@ import json
 import sqlite3
 import time
 from pathlib import Path
+from contextlib import closing
 from uuid import uuid4
 from nlip_sdk.nlip import NLIPSubMessage
+from security_extensions.budget_guard.metadata import MetadataError, matches_label, structured_part, transport_token
 
 SECRET_FILE = Path(__file__).resolve().parents[2] / ".auth_secret"
 FIELDS = {"user_id", "request_id", "timestamp", "request_hash", "signature"}
@@ -20,11 +22,13 @@ def encode(data):
 
 def request_hash(message):
     data = message.to_dict()
-    data["submessages"] = [part for part in data.get("submessages", []) if part.get("label") != "user-auth" and part.get("format") != "token"]
+    data["submessages"] = [part for part in data.get("submessages", []) if not matches_label(part.get("label"), "user-auth") and not transport_token(part)]
     return hashlib.sha256(encode(data)).hexdigest()
 
 def signature(data, secret_file):
     secret = Path(secret_file).read_bytes().strip()
+    if not secret:
+        raise AuthError("Empty authentication signing secret")
     return hmac.new(secret, encode(data), hashlib.sha256).hexdigest()
 
 def sign_request(message, user_id, secret_file=SECRET_FILE, timestamp=None, request_id=None):
@@ -47,7 +51,7 @@ def sign_request(message, user_id, secret_file=SECRET_FILE, timestamp=None, requ
 class AuthStore:
     def __init__(self, ledger):
         self.ledger = ledger
-        with sqlite3.connect(ledger.path) as db:
+        with closing(sqlite3.connect(ledger.path, timeout=10)) as db:
             db.execute("""
                 CREATE TABLE IF NOT EXISTS authenticated_requests (
                     id TEXT PRIMARY KEY,
@@ -61,6 +65,7 @@ class AuthStore:
                     user_id TEXT NOT NULL
                 )
             """)
+            db.commit()
 
     def claim_request(self, data):
         try:
@@ -75,11 +80,12 @@ class AuthStore:
 
 
 def verify_request(message, store, secret_file=SECRET_FILE, now=None):
-    parts = [part for part in (message.submessages or []) if part.label == "user-auth"]
-    if len(parts) != 1 or parts[0].format.value != "structured" or parts[0].subformat != "json":
-        raise AuthError("Missing or invalid user authentication")
+    try:
+        data = structured_part(message, "user-auth").content
+        structured_part(message, "budget-request")
+    except MetadataError as error:
+        raise AuthError(str(error)) from error
 
-    data = parts[0].content
     if not isinstance(data, dict) or set(data) != FIELDS:
         raise AuthError("Invalid authentication fields")
     if not isinstance(data["user_id"], str) or not data["user_id"]:
@@ -88,7 +94,8 @@ def verify_request(message, store, secret_file=SECRET_FILE, now=None):
         raise AuthError("Invalid request ID")
     if type(data["timestamp"]) is not int:
         raise AuthError("Invalid timestamp")
-    if not isinstance(data["request_hash"], str) or not isinstance(data["signature"], str):
+    if (not isinstance(data["request_hash"], str) or not isinstance(data["signature"], str) or
+            not data["signature"].isascii()):
         raise AuthError("Invalid authentication signature")
 
     current = int(time.time()) if now is None else now

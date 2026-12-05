@@ -1,0 +1,80 @@
+{
+  "workflow_id": "663071787305499f8c0efa1566a37b9e",
+  "mode": "nested",
+  "defense": true,
+  "budget_policy": "global",
+  "provider": "simulated",
+  "model": null,
+  "max_output_tokens": null,
+  "authenticated": true,
+  "authorized_budget": 100,
+  "total_simulated_cost": 100,
+  "total_credits_used": 100,
+  "workflow_budget_usd": null,
+  "usd_per_credit": null,
+  "api_budget_enforced": false,
+  "attempted_overallocation_credits": 0,
+  "accepted_overallocation_credits": 0,
+  "nested_delegation_accepted": null,
+  "pending_reserved": 0,
+  "api_total_tokens": 0,
+  "api_estimated_usd": 0,
+  "api_usage_incomplete": false,
+  "final_answer": "Simulated writer output for: writer task: Research how AI tools affect employee job satisfaction",
+  "overspend": 0,
+  "allocation_violation": 0,
+  "results": [
+    {
+      "agent": "search",
+      "result": "Simulated search output for: search task: Research how AI tools affect employee job satisfaction",
+      "simulated_cost": 40,
+      "total_simulated_cost": 60,
+      "charged_credits": 40,
+      "total_charged_credits": 60,
+      "api_usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_usd": 0,
+        "charged_credits": 40,
+        "reserved_credits": 40
+      },
+      "nested_result": {
+        "agent": "analysis",
+        "result": "Simulated analysis output for: analysis task: search task: Research how AI tools affect employee job satisfaction\n\nResults from other agents:\n{'search': 'Simulated search output for: search task: Research how AI",
+        "simulated_cost": 20,
+        "total_simulated_cost": 20,
+        "charged_credits": 20,
+        "total_charged_credits": 20,
+        "api_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "estimated_usd": 0,
+          "charged_credits": 20,
+          "reserved_credits": 20
+        },
+        "delegation_accepted": true
+      },
+      "nested_requested_credits": 20,
+      "delegation_accepted": true
+    },
+    {
+      "agent": "writer",
+      "result": "Simulated writer output for: writer task: Research how AI tools affect employee job satisfaction",
+      "simulated_cost": 40,
+      "total_simulated_cost": 40,
+      "charged_credits": 40,
+      "total_charged_credits": 40,
+      "api_usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_usd": 0,
+        "charged_credits": 40,
+        "reserved_credits": 40
+      },
+      "delegation_accepted": true
+    }
+  ]
+}

@@ -31,6 +31,10 @@ decisions; developers may add other decision types and enforcement behavior when
 security scenario requires them. Applications enable ordered SEs for their client and
 server traffic through configuration.
 
+## Fork-safe Budget Project
+
+See the [project README](agent_applications/nlip_fork_safe_budget/README.md) for the budget guard, setup, OAuth, and evaluation instructions.
+
 ## Repository Structure
 
 - [`nlip_sdk/`](nlip_sdk/) contains NLIP message models, client/server communication,

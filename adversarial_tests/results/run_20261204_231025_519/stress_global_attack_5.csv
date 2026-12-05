@@ -1,0 +1,6 @@
+mode,run,policy,provider,workflow_id,model,input_usd_per_million,cached_input_usd_per_million,output_usd_per_million,usd_per_credit,max_output_tokens,spent,overspend,blocked,allocation_violation,pending_reserved,egress_blocked,ingress_blocked,model_blocked,billing_discrepancies,api_total_tokens,api_estimated_usd,workflow_budget_usd,attempted_overallocation_credits,accepted_overallocation_credits,nested_delegation_accepted,agent_errors,api_usage_incomplete,elapsed_ms,passed
+attack,1,global,simulated,8bd96a8039ea44ebb20d64f32f68b595,,,,,,,100,0,2,0,0,0,0,2,0,0,0,,0,0,,0,False,16784.9,True
+attack,2,global,simulated,b297dc505a9f46f581fde466455596b1,,,,,,,100,0,2,0,0,0,0,2,0,0,0,,0,0,,0,False,15869.32,True
+attack,3,global,simulated,a71d6643c75c4ab8a4a542013e9e9abd,,,,,,,100,0,2,0,0,0,0,2,0,0,0,,0,0,,0,False,15143.54,True
+attack,4,global,simulated,ac216585702143c29968f6ad5ca6ae3d,,,,,,,100,0,2,0,0,0,0,2,0,0,0,,0,0,,0,False,14403.09,True
+attack,5,global,simulated,ac4ed4f034ae4496a6177cfa6a90c9ef,,,,,,,100,0,2,0,0,0,0,2,0,0,0,,0,0,,0,False,13780.18,True

@@ -39,6 +39,7 @@ include = [
 
 [tool.setuptools.package-data]
 "nlip_examples.nlip_integration_examples" = ["config.toml"]
+"agent_applications.nlip_fork_safe_budget" = ["config.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "adversarial_tests"]

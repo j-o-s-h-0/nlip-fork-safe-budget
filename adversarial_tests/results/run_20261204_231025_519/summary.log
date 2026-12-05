@@ -1,0 +1,20 @@
+| Policy | Scenario | Runs | Mean ms | Median ms | Blocked | Allocation violation | Pass rate |
+|---|---|---:|---:|---:|---:|---:|---:|
+| delegation | attack | 5 | 1930.5 | 1928.0 | 2 | 0 | 100% |
+| delegation | failure | 5 | 3567.4 | 3570.5 | 0 | 0 | 100% |
+| delegation | model_budget | 5 | 1630.0 | 1633.3 | 1 | 0 | 100% |
+| delegation | nested | 5 | 3861.4 | 3863.7 | 0 | 0 | 100% |
+| delegation | nested_attack | 5 | 2798.1 | 2765.0 | 1 | 0 | 100% |
+| delegation | normal | 5 | 3642.0 | 3617.1 | 0 | 0 | 100% |
+| global | attack | 5 | 4330.2 | 4543.7 | 2 | 0 | 100% |
+| global | failure | 5 | 3559.9 | 3562.6 | 0 | 0 | 100% |
+| global | model_budget | 5 | 1933.9 | 1932.3 | 0 | 7 | 100% |
+| global | nested | 5 | 3911.1 | 3924.7 | 0 | 0 | 100% |
+| global | nested_attack | 5 | 3849.4 | 3840.4 | 0 | 10 | 100% |
+| global | normal | 5 | 4788.1 | 4731.8 | 0 | 0 | 100% |
+| off | attack | 5 | 2495.0 | 2487.9 | 0 | 0 | 100% |
+| off | failure | 5 | 1688.5 | 1691.7 | 0 | 0 | 100% |
+| off | model_budget | 5 | 976.6 | 976.2 | 0 | 7 | 100% |
+| off | nested | 5 | 1934.3 | 1941.0 | 0 | 0 | 100% |
+| off | nested_attack | 5 | 1914.1 | 1905.9 | 0 | 10 | 100% |
+| off | normal | 5 | 2518.4 | 2504.5 | 0 | 0 | 100% |

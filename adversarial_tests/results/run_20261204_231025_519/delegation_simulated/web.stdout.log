@@ -1,0 +1,14 @@
+INFO:     127.0.0.1:57786 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57787 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57787 - "POST /run HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:57787 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57787 - "POST /run HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:57787 - "POST /run HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:57787 - "POST /run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57787 - "POST /run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57787 - "POST /run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57787 - "POST /run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57787 - "POST /run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57787 - "POST /run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57787 - "GET /logout HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:57787 - "POST /run HTTP/1.1" 401 Unauthorized

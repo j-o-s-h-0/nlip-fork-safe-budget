@@ -1,0 +1,14 @@
+INFO:     127.0.0.1:57999 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58005 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58005 - "POST /run HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:58005 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58005 - "POST /run HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:58005 - "POST /run HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:58005 - "POST /run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58005 - "POST /run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58005 - "POST /run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58005 - "POST /run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58005 - "POST /run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58005 - "POST /run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58005 - "GET /logout HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:58005 - "POST /run HTTP/1.1" 401 Unauthorized

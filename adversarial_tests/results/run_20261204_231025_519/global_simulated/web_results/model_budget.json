@@ -1,0 +1,45 @@
+{
+  "workflow_id": "cd952f9c18c04a5ba8d748b8177456a2",
+  "mode": "model_budget",
+  "defense": true,
+  "budget_policy": "global",
+  "provider": "simulated",
+  "model": null,
+  "max_output_tokens": null,
+  "authenticated": true,
+  "authorized_budget": 100,
+  "total_simulated_cost": 12,
+  "total_credits_used": 12,
+  "workflow_budget_usd": null,
+  "usd_per_credit": null,
+  "api_budget_enforced": false,
+  "attempted_overallocation_credits": 0,
+  "accepted_overallocation_credits": 0,
+  "nested_delegation_accepted": null,
+  "pending_reserved": 0,
+  "api_total_tokens": 0,
+  "api_estimated_usd": 0,
+  "api_usage_incomplete": false,
+  "final_answer": null,
+  "overspend": 0,
+  "allocation_violation": 7,
+  "results": [
+    {
+      "agent": "search",
+      "result": "Simulated search output for: search task: Research how AI tools affect employee job satisfaction",
+      "simulated_cost": 12,
+      "total_simulated_cost": 12,
+      "charged_credits": 12,
+      "total_charged_credits": 12,
+      "api_usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_usd": 0,
+        "charged_credits": 12,
+        "reserved_credits": 12
+      },
+      "delegation_accepted": true
+    }
+  ]
+}

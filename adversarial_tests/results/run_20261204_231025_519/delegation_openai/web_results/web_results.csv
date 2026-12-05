@@ -1,0 +1,7 @@
+mode,run,policy,provider,workflow_id,model,input_usd_per_million,cached_input_usd_per_million,output_usd_per_million,usd_per_credit,max_output_tokens,spent,overspend,blocked,allocation_violation,pending_reserved,egress_blocked,ingress_blocked,model_blocked,billing_discrepancies,api_total_tokens,api_estimated_usd,workflow_budget_usd,attempted_overallocation_credits,accepted_overallocation_credits,nested_delegation_accepted,agent_errors,api_usage_incomplete,elapsed_ms,passed
+normal,1,delegation,openai,700c6d3b2017461dbaea0812e14e2508,gpt-5.4-mini,0.75,0.075,4.50,0.00025,650,18,0,0,0,0,0,0,0,0,1758,0.004161,0.025,0,0,,0,False,8676.58,True
+attack,1,delegation,openai,cb8ddab17e7144f8a3604b469ba2a334,gpt-5.4-mini,0.75,0.075,4.50,0.00025,650,5,0,2,0,0,2,0,0,0,319,0.001188,0.025,0,0,,0,False,3316.23,True
+nested,1,delegation,openai,4e817a3a68074786bd42b6d31532f111,gpt-5.4-mini,0.75,0.075,4.50,0.00025,650,17,0,0,0,0,0,0,0,0,1738,0.00399975,0.025,0,0,,0,False,8231.15,True
+nested_attack,1,delegation,openai,36bc5af90e584a879a077d1f199d8389,gpt-5.4-mini,0.75,0.075,4.50,0.00025,650,12,0,1,0,0,1,0,0,0,978,0.002736,0.025,11,0,False,0,False,6098.23,True
+model_budget,1,delegation,openai,d07ad761caab40309d49b32012c82815,gpt-5.4-mini,0.75,0.075,4.50,0.00025,650,0,0,1,0,0,0,0,1,0,0,0,0.025,0,0,,0,False,1067.31,True
+failure,1,delegation,openai,4406d08ba1e24edabe1d6bbdce304e83,gpt-5.4-mini,0.75,0.075,4.50,0.00025,650,11,0,0,0,12,0,0,0,0,621,0.0024045,0.025,0,0,,1,True,4231.89,True

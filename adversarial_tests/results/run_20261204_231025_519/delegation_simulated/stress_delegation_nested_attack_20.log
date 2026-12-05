@@ -1,0 +1,4 @@
+Saved 20 runs to C:\Users\josht\Documents\nlip-fork-safe-budget\adversarial_tests\results\run_20261204_231025_519\stress_delegation_nested_attack_20.csv
+Policy: delegation, workflows: 20, mode: nested_attack
+Average latency: 51348.1 ms; median: 51282.9 ms
+Unexpected results: 0

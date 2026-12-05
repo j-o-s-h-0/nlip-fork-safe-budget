@@ -1,0 +1,68 @@
+{
+  "workflow_id": "7fee49802219428ca338c0e5a4f22b1e",
+  "mode": "failure",
+  "defense": true,
+  "budget_policy": "global",
+  "provider": "simulated",
+  "model": null,
+  "max_output_tokens": null,
+  "authenticated": true,
+  "authorized_budget": 100,
+  "total_simulated_cost": 60,
+  "total_credits_used": 60,
+  "workflow_budget_usd": null,
+  "usd_per_credit": null,
+  "api_budget_enforced": false,
+  "attempted_overallocation_credits": 0,
+  "accepted_overallocation_credits": 0,
+  "nested_delegation_accepted": null,
+  "pending_reserved": 40,
+  "api_total_tokens": 0,
+  "api_estimated_usd": 0,
+  "api_usage_incomplete": true,
+  "final_answer": "Simulated writer output for: writer task: Research how AI tools affect employee job satisfaction",
+  "overspend": 0,
+  "allocation_violation": 0,
+  "results": [
+    {
+      "agent": "search",
+      "error": "Injected failure after reservation",
+      "reserved_credits": 40,
+      "delegation_accepted": true
+    },
+    {
+      "agent": "analysis",
+      "result": "Simulated analysis output for: analysis task: Research how AI tools affect employee job satisfaction",
+      "simulated_cost": 35,
+      "total_simulated_cost": 35,
+      "charged_credits": 35,
+      "total_charged_credits": 35,
+      "api_usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_usd": 0,
+        "charged_credits": 35,
+        "reserved_credits": 35
+      },
+      "delegation_accepted": true
+    },
+    {
+      "agent": "writer",
+      "result": "Simulated writer output for: writer task: Research how AI tools affect employee job satisfaction",
+      "simulated_cost": 25,
+      "total_simulated_cost": 25,
+      "charged_credits": 25,
+      "total_charged_credits": 25,
+      "api_usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_usd": 0,
+        "charged_credits": 25,
+        "reserved_credits": 25
+      },
+      "delegation_accepted": true
+    }
+  ]
+}

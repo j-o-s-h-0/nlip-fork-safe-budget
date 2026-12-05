@@ -1,5 +1,7 @@
 import asyncio
 import os
+import sqlite3
+from .ledger import BudgetError
 from decimal import Decimal, ROUND_CEILING
 
 # Prices as of December 2026.
@@ -15,8 +17,17 @@ INSTRUCTIONS = {
 
 
 class UncertainCallError(Exception):
-    pass
+    def __init__(self, message, usage=None):
+        super().__init__(message)
+        self.usage = usage
 
+
+def billing_error(ledger, operation, usage, reason):
+    try:
+        ledger.record_billing_discrepancy(operation, usage, reason)
+    except (BudgetError, sqlite3.Error) as error:
+        reason += f"; could not save billing discrepancy: {type(error).__name__}"
+    return UncertainCallError(reason, usage)
 
 def token_cost(input_tokens, output_tokens, model="gpt-5.4-mini", cached_tokens=0):
     if model not in PRICES:
@@ -90,6 +101,7 @@ async def agent_call(ledger, allocation, operation, credits, agent, prompt, prov
                 instructions=INSTRUCTIONS[agent],
                 input=prompt,
                 max_output_tokens=max_output_tokens,
+                service_tier="default",
                 store=False,
             )
         except Exception as error:
@@ -106,11 +118,6 @@ async def agent_call(ledger, allocation, operation, credits, agent, prompt, prov
         actual_usd = token_cost(input_tokens, output_tokens, model, cached_tokens)
         actual_credits = usd_to_credits(actual_usd, usd_per_credit)
 
-        if ledger is not None:
-            if input_tokens > reserved_input or output_tokens > max_output_tokens or actual_credits > maximum_credits:
-                raise UncertainCallError("OpenAI usage exceeded the preflight reservation; manual reconciliation required")
-            ledger.settle(operation, actual_credits)
-
         status = getattr(response, "status", "completed")
         output = (response.output_text or "").strip()
         usage = {
@@ -123,7 +130,16 @@ async def agent_call(ledger, allocation, operation, credits, agent, prompt, prov
             "reserved_credits": reserved_credits,
             "charged_credits": actual_credits,
             "response_status": status,
+            "response_id": getattr(response, "id", None),
         }
+        if ledger is not None:
+            if input_tokens > reserved_input or output_tokens > max_output_tokens or actual_credits > maximum_credits:
+                raise billing_error(ledger, operation, usage, "OpenAI usage exceeded the preflight reservation; external reconciliation required")
+            try:
+                ledger.settle(operation, actual_credits)
+            except (BudgetError, sqlite3.Error) as error:
+                raise billing_error(ledger, operation, usage, f"Could not settle OpenAI usage: {error}") from error
+
         if status != "completed":
             usage["error"] = f"OpenAI response status: {status}"
         elif not output:

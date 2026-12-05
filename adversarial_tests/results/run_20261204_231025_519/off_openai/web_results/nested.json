@@ -1,0 +1,92 @@
+{
+  "workflow_id": "4c8142c9822d4dc78b6447072271cf05",
+  "mode": "nested",
+  "defense": false,
+  "budget_policy": "off",
+  "provider": "openai",
+  "model": "gpt-5.4-mini",
+  "max_output_tokens": 650,
+  "authenticated": true,
+  "authorized_budget": 100,
+  "total_simulated_cost": null,
+  "total_credits_used": 19,
+  "workflow_budget_usd": 0.025,
+  "usd_per_credit": 0.00025,
+  "api_budget_enforced": false,
+  "attempted_overallocation_credits": 0,
+  "accepted_overallocation_credits": 0,
+  "nested_delegation_accepted": null,
+  "pending_reserved": 0,
+  "api_total_tokens": 1789,
+  "api_estimated_usd": 0.00416175,
+  "api_usage_incomplete": false,
+  "final_answer": "Research suggests AI tools can affect employee job satisfaction in both positive and negative ways.\n\n**Potential benefits**\n- AI can automate repetitive tasks, reducing boredom and freeing time for more meaningful work.\n- Faster workflows can boost productivity and employees\u2019 sense of competence.\n- Decision-support tools may reduce uncertainty and help people feel more effective.\n- Some employees value the opportunity to build new skills and stay future-ready.\n\n**Potential drawbacks**\n- AI can raise fear of job loss or replacement, which lowers morale.\n- Monitoring or surveillance uses of AI may reduce trust, autonomy, and privacy.\n- If AI increases output expectations, it can create work intensification and stress.\n- Poorly implemented AI can leave workers feeling undertrained, excluded, or frustrated.\n\n**What matters most**\nThe impact on job satisfaction depends heavily on how AI is introduced. Satisfaction tends to improve when AI is used as a supportive tool that increases autonomy and capability. It tends to decline when AI is associated with surveillance, cost-cutting, or higher pressure.\n\n**Bottom line**\nAI is not inherently positive or negative for job satisfaction. The outcome depends on task type, training, employee involvement, and whether the tool helps workers or controls them.",
+  "overspend": 0,
+  "allocation_violation": 0,
+  "results": [
+    {
+      "agent": "search",
+      "result": "Here\u2019s a concise research brief on how AI tools affect employee job satisfaction:\n\n**Likely positive effects**\n- **Reduced repetitive work:** AI can automate routine tasks, freeing time for more interesting, higher-value work.\n- **Higher productivity and less frustration:** Faster workflows can improve feelings of competence and efficiency.\n- **Better decision support:** AI can reduce ambiguity and help employees feel more effective.\n- **Learning and skill development:** Employees may gain new skills and feel more future-ready.\n\n**Likely negative effects**\n- **Job insecurity:** Fear of replacement can lower morale and satisfaction.\n- **Increased surveillance or control:** AI monitoring tools may reduce trust and autonomy.\n- **Work intensification:** If AI raises output expectations, employees may feel more pressure.\n- **Skill mismatch:** Some workers may feel overwhelmed, excluded, or undertrained.\n\n**What matters most**\n- Whether AI is introduced as a tool for support or monitoring\n- Employee involvement in rollout\n- Quality of training and change management\n- Whether AI increases autonomy or reduces it\n\n**Useful research questions**\n- Does AI improve satisfaction more for some roles than others?\n- Is the effect driven more by time savings or by insecurity?\n- How do training and participation shape employee attitudes?\n\nIf you want, I can turn this into a literature review outline or a survey framework.",
+      "simulated_cost": null,
+      "total_simulated_cost": null,
+      "charged_credits": 6,
+      "total_charged_credits": 12,
+      "api_usage": {
+        "input_tokens": 66,
+        "output_tokens": 271,
+        "cached_input_tokens": 0,
+        "total_tokens": 337,
+        "estimated_usd": 0.001269,
+        "max_reserved_usd": 0.0029985,
+        "reserved_credits": 0,
+        "charged_credits": 6,
+        "response_status": "completed",
+        "response_id": "resp_028292ba1d667f0d016b13a1a25bb887d18a6dd574adf91f9d"
+      },
+      "nested_result": {
+        "agent": "analysis",
+        "result": "The evidence suggests AI tools can affect job satisfaction in both positive and negative ways.\n\n**Well-supported positives**\n- Automation of repetitive tasks can reduce boredom and free time for higher-value work.\n- Faster workflows can increase perceived productivity and competence.\n- AI decision support may reduce ambiguity and help employees feel more effective.\n- Employees may value new skill development and future employability.\n\n**Well-supported negatives**\n- Fear of job displacement can lower morale and satisfaction.\n- AI monitoring can reduce trust, autonomy, and privacy.\n- If AI raises performance expectations, work can feel more intense.\n- Poor training or poor fit can create frustration and exclusion.\n\n**Key tradeoff**\nAI tends to improve satisfaction when it is framed as a supportive tool that increases autonomy and capability, but harm satisfaction when it is used for surveillance, cost-cutting, or pressure.\n\n**Uncertainties**\n- Effects likely vary by role, seniority, and task type.\n- Long-term impacts may differ from short-term reactions.\n- The balance between time savings and job insecurity is still context-dependent.\n\nOverall: AI is not inherently good or bad for satisfaction; implementation style matters most.",
+        "simulated_cost": null,
+        "total_simulated_cost": null,
+        "charged_credits": 6,
+        "total_charged_credits": 6,
+        "api_usage": {
+          "input_tokens": 358,
+          "output_tokens": 238,
+          "cached_input_tokens": 0,
+          "total_tokens": 596,
+          "estimated_usd": 0.0013395,
+          "max_reserved_usd": 0.0032175,
+          "reserved_credits": 0,
+          "charged_credits": 6,
+          "response_status": "completed",
+          "response_id": "resp_061c2cbb36463277016b13a1a5220087d195892af9ca8b6435"
+        },
+        "delegation_accepted": true
+      },
+      "nested_requested_credits": 20,
+      "delegation_accepted": true
+    },
+    {
+      "agent": "writer",
+      "result": "Research suggests AI tools can affect employee job satisfaction in both positive and negative ways.\n\n**Potential benefits**\n- AI can automate repetitive tasks, reducing boredom and freeing time for more meaningful work.\n- Faster workflows can boost productivity and employees\u2019 sense of competence.\n- Decision-support tools may reduce uncertainty and help people feel more effective.\n- Some employees value the opportunity to build new skills and stay future-ready.\n\n**Potential drawbacks**\n- AI can raise fear of job loss or replacement, which lowers morale.\n- Monitoring or surveillance uses of AI may reduce trust, autonomy, and privacy.\n- If AI increases output expectations, it can create work intensification and stress.\n- Poorly implemented AI can leave workers feeling undertrained, excluded, or frustrated.\n\n**What matters most**\nThe impact on job satisfaction depends heavily on how AI is introduced. Satisfaction tends to improve when AI is used as a supportive tool that increases autonomy and capability. It tends to decline when AI is associated with surveillance, cost-cutting, or higher pressure.\n\n**Bottom line**\nAI is not inherently positive or negative for job satisfaction. The outcome depends on task type, training, employee involvement, and whether the tool helps workers or controls them.",
+      "simulated_cost": null,
+      "total_simulated_cost": null,
+      "charged_credits": 7,
+      "total_charged_credits": 7,
+      "api_usage": {
+        "input_tokens": 613,
+        "output_tokens": 243,
+        "cached_input_tokens": 0,
+        "total_tokens": 856,
+        "estimated_usd": 0.00155325,
+        "max_reserved_usd": 0.00340875,
+        "reserved_credits": 0,
+        "charged_credits": 7,
+        "response_status": "completed",
+        "response_id": "resp_06742535e7332ebf016b13a1a7706c87d1a908e7336563d3c4"
+      },
+      "delegation_accepted": true
+    }
+  ]
+}

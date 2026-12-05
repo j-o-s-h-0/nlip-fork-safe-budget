@@ -1,0 +1,4 @@
+Saved 5 runs to C:\Users\josht\Documents\nlip-fork-safe-budget\adversarial_tests\results\run_20261204_231025_519\stress_delegation_attack_5.csv
+Policy: delegation, workflows: 5, mode: attack
+Average latency: 7105.4 ms; median: 7048.0 ms
+Unexpected results: 0

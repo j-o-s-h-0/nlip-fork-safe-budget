@@ -1,0 +1,67 @@
+[
+  {
+    "test": "anonymous home",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "anonymous run rejected",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "authenticated home",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "invalid mode rejected",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "empty task rejected",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "normal",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "attack",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "nested",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "nested_attack",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "model_budget",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "failure",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "logout redirect",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "logged-out run rejected",
+    "passed": true,
+    "detail": ""
+  }
+]

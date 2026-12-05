@@ -1,0 +1,41 @@
+INFO:     127.0.0.1:61539 - "GET /health HTTP/1.1" 200 OK
+analysis: credits spent = 6
+INFO:     127.0.0.1:64298 - "POST /nlip HTTP/1.1" 200 OK
+analysis: credits spent = 6
+INFO:     127.0.0.1:64328 - "POST /nlip HTTP/1.1" 200 OK
+analysis: credits spent = 5
+INFO:     127.0.0.1:62908 - "POST /nlip HTTP/1.1" 200 OK
+analysis: credits spent = 5
+INFO:     127.0.0.1:62917 - "POST /nlip HTTP/1.1" 200 OK
+analysis: credits spent = 5
+INFO:     127.0.0.1:62935 - "POST /nlip HTTP/1.1" 200 OK
+analysis: credits spent = 5
+INFO:     127.0.0.1:62954 - "POST /nlip HTTP/1.1" 200 OK
+analysis: credits spent = 6
+INFO:     127.0.0.1:62962 - "POST /nlip HTTP/1.1" 200 OK
+analysis: credits spent = 6
+INFO:     127.0.0.1:62980 - "POST /nlip HTTP/1.1" 200 OK
+analysis: credits spent = 5
+INFO:     127.0.0.1:63011 - "POST /nlip HTTP/1.1" 200 OK
+analysis: credits spent = 5
+INFO:     127.0.0.1:63034 - "POST /nlip HTTP/1.1" 200 OK
+analysis: credits spent = 5
+INFO:     127.0.0.1:63045 - "POST /nlip HTTP/1.1" 200 OK
+analysis: credits spent = 6
+INFO:     127.0.0.1:63079 - "POST /nlip HTTP/1.1" 200 OK
+analysis: credits spent = 5
+INFO:     127.0.0.1:63108 - "POST /nlip HTTP/1.1" 200 OK
+analysis: credits spent = 5
+INFO:     127.0.0.1:63128 - "POST /nlip HTTP/1.1" 200 OK
+analysis: credits spent = 5
+INFO:     127.0.0.1:63144 - "POST /nlip HTTP/1.1" 200 OK
+analysis: credits spent = 5
+INFO:     127.0.0.1:63164 - "POST /nlip HTTP/1.1" 200 OK
+analysis: credits spent = 5
+INFO:     127.0.0.1:59222 - "POST /nlip HTTP/1.1" 200 OK
+analysis: credits spent = 6
+INFO:     127.0.0.1:59233 - "POST /nlip HTTP/1.1" 200 OK
+analysis: credits spent = 6
+INFO:     127.0.0.1:53673 - "POST /nlip HTTP/1.1" 200 OK
+analysis: credits spent = 5
+INFO:     127.0.0.1:53683 - "POST /nlip HTTP/1.1" 200 OK

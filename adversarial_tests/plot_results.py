@@ -9,15 +9,16 @@ import matplotlib.pyplot as plt
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("directory", nargs="?", default="adversarial_tests/results")
+    parser.add_argument("--prefix", default="final", choices=("phase5", "final"))
     args = parser.parse_args()
     groups = defaultdict(list)
-    for path in Path(args.directory).glob("phase5_*_simulated.csv"):
+    for path in Path(args.directory).glob(f"{args.prefix}_*_simulated.csv"):
         with path.open(newline="", encoding="utf-8") as file:
             for row in csv.DictReader(file):
                 if row["mode"] in ("normal", "nested"):
                     groups[(row["mode"], row["policy"])].append(float(row["elapsed_ms"]))
     if not groups:
-        raise SystemExit("No simulated Phase 5 results found")
+        raise SystemExit("No matching simulated results found")
 
     labels = [f"{mode}\n{policy}" for mode, policy in sorted(groups)]
     averages = [mean(groups[key]) for key in sorted(groups)]
@@ -26,7 +27,7 @@ def main():
     plt.ylabel("Mean end-to-end latency (ms)")
     plt.title("Legitimate NLIP workflows by budget policy")
     plt.tight_layout()
-    output = Path(args.directory) / "phase5_latency.png"
+    output = Path(args.directory) / f"{args.prefix}_latency.png"
     plt.savefig(output, dpi=160)
     print(f"Saved {output}")
 

@@ -1,0 +1,92 @@
+{
+  "workflow_id": "4e817a3a68074786bd42b6d31532f111",
+  "mode": "nested",
+  "defense": true,
+  "budget_policy": "delegation",
+  "provider": "openai",
+  "model": "gpt-5.4-mini",
+  "max_output_tokens": 650,
+  "authenticated": true,
+  "authorized_budget": 100,
+  "total_simulated_cost": null,
+  "total_credits_used": 17,
+  "workflow_budget_usd": 0.025,
+  "usd_per_credit": 0.00025,
+  "api_budget_enforced": true,
+  "attempted_overallocation_credits": 0,
+  "accepted_overallocation_credits": 0,
+  "nested_delegation_accepted": null,
+  "pending_reserved": 0,
+  "api_total_tokens": 1738,
+  "api_estimated_usd": 0.00399975,
+  "api_usage_incomplete": false,
+  "final_answer": "Research suggests AI tools can affect employee job satisfaction in both positive and negative ways.\n\n**Positive effects**\n- AI can automate repetitive tasks, reducing frustration and freeing time for more meaningful work.\n- It can improve productivity, speed, and accuracy, which may increase confidence and satisfaction.\n- Some employees feel more autonomous when AI helps them access information or draft work faster.\n\n**Negative effects**\n- Fears about job replacement can lower morale, trust, and satisfaction.\n- AI monitoring can feel intrusive and reduce autonomy.\n- If AI is used to raise output expectations, it may increase work pressure and burnout.\n- Heavy reliance on AI can reduce feelings of ownership or meaningfulness in the work.\n\n**Key takeaway**\nAI tends to improve job satisfaction when it acts as a support tool. It tends to hurt satisfaction when it feels like surveillance, replacement, or added pressure.\n\n**What matters most**\n- Transparency about how AI is used\n- Training and support\n- Whether AI supplements workers or replaces them\n- Employee involvement in adoption decisions\n\nOverall, the effect of AI on job satisfaction depends heavily on how it is implemented and how employees experience it in practice.",
+  "overspend": 0,
+  "allocation_violation": 0,
+  "results": [
+    {
+      "agent": "search",
+      "result": "Here\u2019s a concise research-oriented view of how AI tools can affect employee job satisfaction:\n\n**Likely positive effects**\n- **Reduced routine work:** AI can automate repetitive tasks, freeing employees for more meaningful work.\n- **Higher productivity and less frustration:** Better scheduling, writing, analysis, and support tools can reduce workload and errors.\n- **Skill support and confidence:** AI assistants can help employees learn faster, draft work, and make decisions with more confidence.\n- **More autonomy:** Some workers feel empowered when AI gives them faster access to information and options.\n\n**Likely negative effects**\n- **Job insecurity:** Fear of replacement can lower satisfaction, trust, and morale.\n- **Increased surveillance/control:** AI monitoring can feel invasive and reduce autonomy.\n- **Work intensification:** If AI raises output expectations, employees may feel pressure and burnout.\n- **Lower task identity:** Overreliance on AI may make work feel less creative or less owned by the employee.\n\n**Important moderators**\n- Quality of implementation\n- Transparency about how AI is used\n- Training and support\n- Whether AI supplements vs. replaces workers\n- Employee involvement in adoption decisions\n\n**Useful research questions**\n- Does AI increase satisfaction more for knowledge workers than frontline workers?\n- Is the effect mainly driven by reduced workload or by perceived threat?\n- How do trust and transparency shape satisfaction outcomes?",
+      "simulated_cost": null,
+      "total_simulated_cost": null,
+      "charged_credits": 6,
+      "total_charged_credits": 11,
+      "api_usage": {
+        "input_tokens": 66,
+        "output_tokens": 278,
+        "cached_input_tokens": 0,
+        "total_tokens": 344,
+        "estimated_usd": 0.0013005,
+        "max_reserved_usd": 0.0029985,
+        "reserved_credits": 12,
+        "charged_credits": 6,
+        "response_status": "completed",
+        "response_id": "resp_033663425795c1e2016b13a0704e7887d19f777fcc858a86a2"
+      },
+      "nested_result": {
+        "agent": "analysis",
+        "result": "Research suggests AI tools can affect job satisfaction in both directions.\n\n**More supported positive effects**\n- Automation of repetitive work can reduce frustration and free time for higher-value tasks.\n- AI assistance can improve productivity, speed, and confidence, which often supports satisfaction.\n- Some employees report greater autonomy when AI helps them find information or draft work faster.\n\n**More supported negative effects**\n- Fears of replacement can reduce morale and trust.\n- AI monitoring can feel intrusive and lower autonomy.\n- If managers use AI to raise output expectations, it can increase work intensity and burnout.\n- Heavy reliance on AI may reduce feelings of ownership or meaningfulness.\n\n**Key tradeoff**\nAI tends to improve satisfaction when it acts as a support tool; it tends to hurt satisfaction when it feels like surveillance, replacement, or pressure.\n\n**Main uncertainties**\n- Effects likely differ by role, industry, and how AI is implemented.\n- Training, transparency, and employee involvement probably matter a lot, but the size of these effects is not yet clear.",
+        "simulated_cost": null,
+        "total_simulated_cost": null,
+        "charged_credits": 5,
+        "total_charged_credits": 5,
+        "api_usage": {
+          "input_tokens": 363,
+          "output_tokens": 208,
+          "cached_input_tokens": 0,
+          "total_tokens": 571,
+          "estimated_usd": 0.00120825,
+          "max_reserved_usd": 0.00322125,
+          "reserved_credits": 13,
+          "charged_credits": 5,
+          "response_status": "completed",
+          "response_id": "resp_072c95de88e3700f016b13a073161087d1b8c706e0570b0c33"
+        },
+        "delegation_accepted": true
+      },
+      "nested_requested_credits": 20,
+      "delegation_accepted": true
+    },
+    {
+      "agent": "writer",
+      "result": "Research suggests AI tools can affect employee job satisfaction in both positive and negative ways.\n\n**Positive effects**\n- AI can automate repetitive tasks, reducing frustration and freeing time for more meaningful work.\n- It can improve productivity, speed, and accuracy, which may increase confidence and satisfaction.\n- Some employees feel more autonomous when AI helps them access information or draft work faster.\n\n**Negative effects**\n- Fears about job replacement can lower morale, trust, and satisfaction.\n- AI monitoring can feel intrusive and reduce autonomy.\n- If AI is used to raise output expectations, it may increase work pressure and burnout.\n- Heavy reliance on AI can reduce feelings of ownership or meaningfulness in the work.\n\n**Key takeaway**\nAI tends to improve job satisfaction when it acts as a support tool. It tends to hurt satisfaction when it feels like surveillance, replacement, or added pressure.\n\n**What matters most**\n- Transparency about how AI is used\n- Training and support\n- Whether AI supplements workers or replaces them\n- Employee involvement in adoption decisions\n\nOverall, the effect of AI on job satisfaction depends heavily on how it is implemented and how employees experience it in practice.",
+      "simulated_cost": null,
+      "total_simulated_cost": null,
+      "charged_credits": 6,
+      "total_charged_credits": 6,
+      "api_usage": {
+        "input_tokens": 590,
+        "output_tokens": 233,
+        "cached_input_tokens": 0,
+        "total_tokens": 823,
+        "estimated_usd": 0.001491,
+        "max_reserved_usd": 0.0033915,
+        "reserved_credits": 14,
+        "charged_credits": 6,
+        "response_status": "completed",
+        "response_id": "resp_0deb64a22af094b9016b13a075d2f887d18db2307aee18c79f"
+      },
+      "delegation_accepted": true
+    }
+  ]
+}

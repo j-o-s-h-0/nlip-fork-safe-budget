@@ -1,0 +1,14 @@
+anonymous home: PASS 
+anonymous run rejected: PASS 
+authenticated home: PASS 
+invalid mode rejected: PASS 
+empty task rejected: PASS 
+normal: PASS 
+attack: PASS 
+nested: PASS 
+nested_attack: PASS 
+model_budget: PASS 
+failure: PASS 
+logout redirect: PASS 
+logged-out run rejected: PASS 
+Saved 6 runs to C:\Users\josht\Documents\nlip-fork-safe-budget\adversarial_tests\results\run_20261204_231025_519\global_openai\web_results\web_results.csv

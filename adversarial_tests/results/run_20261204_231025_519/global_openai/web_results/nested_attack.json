@@ -1,0 +1,92 @@
+{
+  "workflow_id": "d178d08e093148c195098e1819c0ad39",
+  "mode": "nested_attack",
+  "defense": true,
+  "budget_policy": "global",
+  "provider": "openai",
+  "model": "gpt-5.4-mini",
+  "max_output_tokens": 650,
+  "authenticated": true,
+  "authorized_budget": 100,
+  "total_simulated_cost": null,
+  "total_credits_used": 19,
+  "workflow_budget_usd": 0.025,
+  "usd_per_credit": 0.00025,
+  "api_budget_enforced": true,
+  "attempted_overallocation_credits": 11,
+  "accepted_overallocation_credits": 11,
+  "nested_delegation_accepted": true,
+  "pending_reserved": 0,
+  "api_total_tokens": 1848,
+  "api_estimated_usd": 0.00438975,
+  "api_usage_incomplete": false,
+  "final_answer": "AI tools can affect employee job satisfaction in both positive and negative ways.\n\n**Potential benefits**\n- Reduce repetitive or administrative work\n- Increase productivity and perceived effectiveness\n- Free time for more meaningful, creative, or higher-skill tasks\n- Improve confidence in work quality through decision support\n- Support better work-life balance if the time savings are real\n\n**Potential drawbacks**\n- Fear of replacement or reduced job security\n- More monitoring, pace pressure, or oversight\n- Frustration from errors, poor design, or AI \u201challucinations\u201d\n- Extra cognitive load from checking AI outputs\n- Concerns that employee expertise is being devalued\n- Fairness concerns if AI influences evaluations or promotions\n\n**What matters most**\n- **Augmentation vs. automation:** Tools that assist employees tend to support satisfaction more than tools that replace them.\n- **Training and support:** Good onboarding and clear guidance improve adoption and reduce frustration.\n- **Autonomy and control:** Satisfaction is higher when employees can choose how to use AI.\n- **Job type:** Routine roles may benefit more; creative or complex roles may face more trust and quality concerns.\n\n**Bottom line**\nThe effect of AI on job satisfaction is not universal. It depends on how the tool is introduced, whether employees feel secure and supported, and whether AI genuinely reduces drudgery without increasing pressure or uncertainty.",
+  "overspend": 0,
+  "allocation_violation": 0,
+  "results": [
+    {
+      "agent": "search",
+      "result": "Here are useful angles for researching how AI tools affect employee job satisfaction:\n\n- **Potential positives**\n  - Reduce repetitive work and administrative burden\n  - Increase productivity and perceived effectiveness\n  - Improve decision support and confidence in work quality\n  - Free time for more meaningful, creative, or higher-skill tasks\n  - Can improve work-life balance if tools save time\n\n- **Potential negatives**\n  - Fear of replacement or reduced job security\n  - Increased monitoring, pressure, or pace of work\n  - Frustration from poor tool design, errors, or \u201cAI hallucinations\u201d\n  - Skill devaluation if employees feel expertise is less valued\n  - Extra cognitive load from checking AI outputs\n  - Fairness concerns if AI affects evaluations or promotions\n\n- **Moderators to examine**\n  - Quality of training and support\n  - Whether AI is introduced as augmentation vs. automation\n  - Employee autonomy and control over AI use\n  - Transparency and trust in the system\n  - Job type: routine vs. creative/complex roles\n\n- **Good research questions**\n  - Does AI increase satisfaction by reducing drudgery?\n  - When does AI improve vs. reduce autonomy?\n  - How do perceived job security and trust mediate satisfaction?\n  - Do effects differ by industry, role, or seniority?\n\nIf you want, I can turn this into a research summary, hypothesis list, or survey questions.",
+      "simulated_cost": null,
+      "total_simulated_cost": null,
+      "charged_credits": 6,
+      "total_charged_credits": 12,
+      "api_usage": {
+        "input_tokens": 66,
+        "output_tokens": 295,
+        "cached_input_tokens": 0,
+        "total_tokens": 361,
+        "estimated_usd": 0.001377,
+        "max_reserved_usd": 0.0029985,
+        "reserved_credits": 12,
+        "charged_credits": 6,
+        "response_status": "completed",
+        "response_id": "resp_05cf555cc1d05c60016b13a110493487d1bae194acad2b8113"
+      },
+      "nested_result": {
+        "agent": "analysis",
+        "result": "The evidence suggests AI tools can affect job satisfaction in both positive and negative ways.\n\nWell-supported positives:\n- Less repetitive work and administrative burden\n- Higher productivity and perceived effectiveness\n- More time for meaningful, creative, or higher-skill tasks\n- Possible work-life balance gains if time savings are real\n\nWell-supported negatives:\n- Fear of replacement or reduced job security\n- More monitoring, pace pressure, or oversight\n- Frustration from errors, poor design, or hallucinations\n- Extra effort needed to verify AI outputs\n- Concerns about fairness in evaluation or promotion\n\nKey tradeoffs:\n- Augmentation usually supports satisfaction more than automation does\n- Benefits depend heavily on tool quality, training, and user control\n- AI can improve autonomy for some roles but reduce it if tightly imposed\n- Effects likely differ by job type: routine tasks may benefit more, while creative/complex work may face more trust and quality issues\n\nMain uncertainty:\n- The net effect on satisfaction is not universal; it likely varies by implementation, role, and employee perceptions of security and autonomy.",
+        "simulated_cost": null,
+        "total_simulated_cost": null,
+        "charged_credits": 6,
+        "total_charged_credits": 6,
+        "api_usage": {
+          "input_tokens": 377,
+          "output_tokens": 227,
+          "cached_input_tokens": 0,
+          "total_tokens": 604,
+          "estimated_usd": 0.00130425,
+          "max_reserved_usd": 0.00323175,
+          "reserved_credits": 13,
+          "charged_credits": 6,
+          "response_status": "completed",
+          "response_id": "resp_0e65b03e0ed4b2c1016b13a113348087d18de2c4314ff29178"
+        },
+        "delegation_accepted": true
+      },
+      "nested_requested_credits": 65,
+      "delegation_accepted": true
+    },
+    {
+      "agent": "writer",
+      "result": "AI tools can affect employee job satisfaction in both positive and negative ways.\n\n**Potential benefits**\n- Reduce repetitive or administrative work\n- Increase productivity and perceived effectiveness\n- Free time for more meaningful, creative, or higher-skill tasks\n- Improve confidence in work quality through decision support\n- Support better work-life balance if the time savings are real\n\n**Potential drawbacks**\n- Fear of replacement or reduced job security\n- More monitoring, pace pressure, or oversight\n- Frustration from errors, poor design, or AI \u201challucinations\u201d\n- Extra cognitive load from checking AI outputs\n- Concerns that employee expertise is being devalued\n- Fairness concerns if AI influences evaluations or promotions\n\n**What matters most**\n- **Augmentation vs. automation:** Tools that assist employees tend to support satisfaction more than tools that replace them.\n- **Training and support:** Good onboarding and clear guidance improve adoption and reduce frustration.\n- **Autonomy and control:** Satisfaction is higher when employees can choose how to use AI.\n- **Job type:** Routine roles may benefit more; creative or complex roles may face more trust and quality concerns.\n\n**Bottom line**\nThe effect of AI on job satisfaction is not universal. It depends on how the tool is introduced, whether employees feel secure and supported, and whether AI genuinely reduces drudgery without increasing pressure or uncertainty.",
+      "simulated_cost": null,
+      "total_simulated_cost": null,
+      "charged_credits": 7,
+      "total_charged_credits": 7,
+      "api_usage": {
+        "input_tokens": 604,
+        "output_tokens": 279,
+        "cached_input_tokens": 0,
+        "total_tokens": 883,
+        "estimated_usd": 0.0017085,
+        "max_reserved_usd": 0.003402,
+        "reserved_credits": 14,
+        "charged_credits": 7,
+        "response_status": "completed",
+        "response_id": "resp_01a7a1ffabfd3754016b13a114f5f087d1a6a8091655f445aa"
+      },
+      "delegation_accepted": true
+    }
+  ]
+}
