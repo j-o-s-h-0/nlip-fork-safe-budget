@@ -1,7 +1,7 @@
 [demo]
-budget_policy = "off" # delegation, global, or off
+budget_policy = "delegation" # delegation, global, or off
 require_auth = true
-provider = "openai" # simulated or openai
+provider = "simulated" # simulated or openai
 model = "gpt-5.4-mini"
 usd_per_credit = "0.00025" # 100 credits = $0.025 in OpenAI mode
 max_output_tokens = 650
