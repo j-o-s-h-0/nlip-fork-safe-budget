@@ -53,6 +53,7 @@ def create_app():
                         <option value="attack">Attack: 100 + 100 + 100</option>
                         <option value="nested">Nested: Search delegates 20 to Analysis</option>
                         <option value="nested_attack">Nested attack: Search tries to delegate 30</option>
+                        <option value="failure">Failure: keep uncertain reservation</option>
                     </select>
                 </p>
                 <button type="submit">Run NLIP workflow</button>
@@ -93,7 +94,7 @@ def create_app():
         form = parse_qs(body.decode("utf-8"), keep_blank_values=True)
         task = form.get("task", [""])[0].strip()
         mode = form.get("mode", ["normal"])[0]
-        if not task or len(task) > 500 or mode not in ("normal", "attack", "nested", "nested_attack"):
+        if not task or len(task) > 500 or mode not in ("normal", "attack", "nested", "nested_attack", "failure"):
             return HTMLResponse("Invalid task or mode", status_code=400)
 
         message = NLIPMessage.text(task)
@@ -108,7 +109,9 @@ def create_app():
             result = json.dumps(response.content, indent=2)
         except Exception as error:
             return HTMLResponse(f"NLIP request failed: {escape(str(error))}", status_code=502)
-        return HTMLResponse(f'<p><a href="/">Back</a></p><pre>{escape(result)}</pre>')
+        answer = response.content.get("final_answer")
+        summary = f"<h3>Final answer</h3><pre>{escape(answer)}</pre>" if answer else ""
+        return HTMLResponse(f'<p><a href="/">Back</a></p>{summary}<h3>NLIP budget results</h3><pre>{escape(result)}</pre>')
 
     return app
 

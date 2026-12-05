@@ -26,6 +26,8 @@ oauth = [
     "authlib>=1.6",
     "itsdangerous>=2.2",
 ]
+openai = ["openai>=2.11"]
+evaluation = ["matplotlib>=3.8"]
 
 [tool.setuptools.packages.find]
 include = [

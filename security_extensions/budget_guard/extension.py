@@ -24,9 +24,12 @@ def task_hash(message):
 
 
 class BudgetExtension(SecurityExtension):
-    def __init__(self, db_path=None, secret_file=None):
+    def __init__(self, db_path=None, secret_file=None, policy="delegation"):
         self.ledger = Ledger(db_path or DB_PATH)
         self.secret = Path(secret_file or SECRET_FILE).read_bytes().strip()
+        if policy not in ("delegation", "global"):
+            raise ValueError("Unknown budget policy")
+        self.policy = policy
 
     def signature(self, data):
         return hmac.new(self.secret, encode(data), hashlib.sha256).hexdigest()
@@ -54,7 +57,10 @@ class BudgetExtension(SecurityExtension):
                 if set(data) != FIELDS:
                     raise BudgetError("Invalid outgoing budget fields")
                 digest = task_hash(event.message)
-                self.ledger.allocate(data, event.local_entity, event.peer, digest)
+                if self.policy == "global":
+                    self.ledger.global_allocate(data, event.local_entity, event.peer, digest)
+                else:
+                    self.ledger.allocate(data, event.local_entity, event.peer, digest)
                 signed = {
                     **data, "sender": event.local_entity,
                     "recipient": event.peer, "task_hash": digest,
@@ -71,7 +77,10 @@ class BudgetExtension(SecurityExtension):
                 raise BudgetError("Invalid budget signature")
             if data["recipient"] != event.local_entity or data["task_hash"] != task_hash(event.message):
                 raise BudgetError("Incorrect recipient or task")
-            self.ledger.accept(data)
+            if self.policy == "global":
+                self.ledger.global_accept(data)
+            else:
+                self.ledger.accept(data)
             return SecurityDecision.allow()
         except (BudgetError, sqlite3.Error, KeyError, TypeError, ValueError) as error:
             return SecurityDecision.block(str(error))

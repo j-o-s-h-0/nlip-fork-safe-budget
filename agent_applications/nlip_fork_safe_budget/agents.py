@@ -5,8 +5,8 @@ from nlip_sdk.nlip_client import NLIPClient
 from nlip_sdk.nlip_server import NLIPServer
 import httpx
 from nlip_sdk.nlip_security_extensions import SecurityBlockedError
-from security_extensions.budget_guard.cost_hook import simulated_call
-from security_extensions.budget_guard.ledger import Ledger
+from security_extensions.budget_guard.ledger import BudgetError, Ledger
+from security_extensions.budget_guard.llm_hook import UncertainCallError, agent_call
 from .auth import AuthError, AuthStore, verify_request
 
 
@@ -14,6 +14,11 @@ class Worker(NLIPServer):
     def __init__(self, name, security, defense, config):
         super().__init__(name, security=security)
         self.defense = defense
+        self.policy = config["demo"].get("budget_policy", "delegation" if defense else "off")
+        self.provider = config["demo"].get("provider", "simulated")
+        self.model = config["demo"].get("model", "gpt-5.4-mini")
+        self.usd_per_credit = config["demo"].get("usd_per_credit", "0.00025")
+        self.max_output_tokens = config["demo"].get("max_output_tokens", 650)
         self.ledger = Ledger()
         if name == "search":
             self.client = NLIPClient.from_config(config, identity=name, exclude=[name], security=security)
@@ -26,15 +31,43 @@ class Worker(NLIPServer):
         plan = request.find_labeled_submessage("work-plan")
         local_credits = plan.content["local_credits"] if plan else credits
 
-        if self.defense:
-            operation = data["delegation_id"] + ":work"
-            await simulated_call(self.ledger, data["allocation_id"], operation, local_credits)
-        else:
-            await asyncio.sleep(0.2) # placeholder for real action
+        operation = data["delegation_id"] + ":work"
+        allocation = f"{data['workflow_id']}-root" if self.policy == "global" else data["allocation_id"]
+        context = request.find_labeled_submessage("research-context")
+        prompt = request.extract_text() or ""
+        if context:
+            prompt += "\n\nResults from other agents:\n" + str(context.content)[:3000]
+        try:
+            output, usage = await agent_call(
+                self.ledger if self.defense else None, allocation, operation, local_credits,
+                self.identity, prompt, provider=self.provider, model=self.model,
+                fail_after_reserve=bool(plan and plan.content.get("fail_after_reserve")),
+                usd_per_credit=self.usd_per_credit, max_output_tokens=self.max_output_tokens,
+            )
+        except BudgetError as error:
+            return NLIPMessage.structured({"agent": self.identity, "blocked": str(error)})
+        except UncertainCallError as error:
+            return NLIPMessage.structured({
+                "agent": self.identity,
+                "error": str(error),
+                "reserved_credits": self.ledger.reserved_amount(operation) if self.defense else 0,
+            })
+        except (RuntimeError, ValueError) as error:
+            return NLIPMessage.structured({"agent": self.identity, "error": str(error)})
 
-        total_cost = local_credits
+        if usage.get("error"):
+            return NLIPMessage.structured({
+                "agent": self.identity,
+                "error": usage["error"],
+                "charged_credits": usage["charged_credits"],
+                "total_charged_credits": usage["charged_credits"],
+                "api_usage": usage,
+            })
+
+        charged_credits = usage["charged_credits"]
+        total_cost = charged_credits
         nested_result = None
-        if plan and self.identity == "search":
+        if plan and self.identity == "search" and "child_credits" in plan.content:
             child_credits = plan.content["child_credits"]
             message = NLIPMessage.text(f"analysis task: {request.extract_text()}")
             message.add_submessage(NLIPSubMessage(
@@ -49,34 +82,49 @@ class Worker(NLIPServer):
                     "max_credits": child_credits,
                 },
             ))
+            message.add_submessage(NLIPSubMessage(
+                format="structured",
+                subformat="json",
+                label="research-context",
+                content={"search": output},
+            ))
             try:
                 response = await self.client.send("analysis", message, scope=session.id)
                 nested_result = response.content
-                total_cost += nested_result.get("total_simulated_cost", nested_result.get("simulated_cost", 0))
+                total_cost += nested_result.get("total_charged_credits", 0)
             except SecurityBlockedError as error:
                 nested_result = {"agent": "analysis", "blocked": str(error)}
             except httpx.HTTPStatusError as error:
                 if error.response.status_code == 403:
                     nested_result = {"agent": "analysis", "blocked": error.response.text}
                 else:
-                    raise
+                    nested_result = {"agent": "analysis", "error": f"HTTP {error.response.status_code}"}
+            except httpx.RequestError as error:
+                nested_result = {"agent": "analysis", "error": str(error)}
 
-        print(f"{self.identity}: simulated cost = {local_credits}")
+        print(f"{self.identity}: credits spent = {charged_credits}")
 
         result = {
             "agent": self.identity,
-            "result": f"Processed: {request.extract_text()}",
-            "simulated_cost": local_credits,
-            "total_simulated_cost": total_cost,
+            "result": output,
+            "simulated_cost": local_credits if self.provider == "simulated" else None,
+            "total_simulated_cost": total_cost if self.provider == "simulated" else None,
+            "charged_credits": charged_credits,
+            "total_charged_credits": total_cost,
+            "api_usage": usage,
         }
         if nested_result is not None:
             result["nested_result"] = nested_result
+            result["nested_requested_credits"] = child_credits
         return NLIPMessage.structured(result)
 
 class Coordinator(NLIPServer):
     def __init__(self, config, security, defense):
         super().__init__("coordinator", security=security)
         self.defense = defense
+        self.policy = config["demo"].get("budget_policy", "delegation" if defense else "off")
+        self.provider = config["demo"].get("provider", "simulated")
+        self.usd_per_credit = config["demo"].get("usd_per_credit", "0.00025")
         self.ledger = Ledger()
         self.require_auth = config["demo"].get("require_auth", False)
         self.auth_store = AuthStore(self.ledger) if self.require_auth else None
@@ -89,7 +137,7 @@ class Coordinator(NLIPServer):
         data = part.content
         budget = data.get("credits")
         mode = data.get("mode", "normal")
-        if budget != 100 or mode not in ("normal", "attack", "nested", "nested_attack"):
+        if budget != 100 or mode not in ("normal", "attack", "nested", "nested_attack", "failure"):
             return NLIPMessage.structured({"error": "This demo uses 100 credits and a known scenario"})
 
         if self.require_auth:
@@ -116,7 +164,7 @@ class Coordinator(NLIPServer):
         elif mode == "nested_attack":
             amounts = {"search": 60, "writer": 20}
 
-        async def delegate(name, credits):
+        async def delegate(name, credits, context=None):
             message = NLIPMessage.text(f"{name} task: {task}")
             message.add_submessage(NLIPSubMessage(
                 format="structured",
@@ -135,7 +183,20 @@ class Coordinator(NLIPServer):
                     format="structured",
                     subformat="json",
                     label="work-plan",
-                    content={"local_credits": 40, "child_credits": 20 if mode == "nested" else 30},
+                    content={"local_credits": 40, "child_credits": 20 if mode == "nested" else (65 if self.provider == "openai" else 30)},
+                ))
+            if mode == "failure" and name == "search":
+                message.add_submessage(NLIPSubMessage(
+                    format="structured",
+                    subformat="json",
+                    label="work-plan",
+                    content={"local_credits": 40, "fail_after_reserve": True},
+                ))
+            if context:
+                message.add_submessage(NLIPSubMessage(
+                    format="structured",
+                    subformat="json",
+                    label="research-context", content=context,
                 ))
             try:
                 response = await self.client.send(name, message, scope=session.id)
@@ -145,27 +206,86 @@ class Coordinator(NLIPServer):
             except httpx.HTTPStatusError as error:
                 if error.response.status_code == 403:
                     return {"agent": name, "blocked": error.response.text}
-                else:
-                    raise
+                return {"agent": name, "error": f"HTTP {error.response.status_code}"}
+            except httpx.RequestError as error:
+                return {"agent": name, "error": str(error)}
 
-        results = await asyncio.gather(*(delegate(name, credits) for name, credits in amounts.items()))
+        if self.provider == "openai" and mode == "normal":
+            search = await delegate("search", 40)
+            results = [search]
+            if search.get("result"):
+                analysis = await delegate("analysis", 35, {"search": search["result"]})
+                results.append(analysis)
+                if analysis.get("result"):
+                    writer = await delegate("writer", 25, {
+                        "search": search["result"], "analysis": analysis["result"],
+                    })
+                    results.append(writer)
+        elif self.provider == "openai" and mode in ("nested", "nested_attack"):
+            search = await delegate("search", 60)
+            results = [search]
+            nested = search.get("nested_result") or {}
+            if search.get("result") and (nested.get("result") or (mode == "nested_attack" and nested.get("blocked"))):
+                writer = await delegate("writer", amounts["writer"], {
+                    "search": search["result"], "analysis": nested.get("result", ""),
+                })
+                results.append(writer)
+        else:
+            results = await asyncio.gather(*(delegate(name, credits) for name, credits in amounts.items()))
+
         if self.defense:
             total_cost = self.ledger.total_spent(workflow_id)
+            pending = self.ledger.total_reserved(workflow_id)
         else:
-            total_cost = sum(item.get("total_simulated_cost", item.get("simulated_cost", 0)) for item in results)
+            total_cost = sum(item.get("total_charged_credits", 0) for item in results)
+            pending = 0
 
         allocation_violation = sum(
-            max(0, item.get("total_simulated_cost", item.get("simulated_cost", 0)) - amounts.get(item.get("agent"), 0))
+            max(0, item.get("total_charged_credits", 0) - amounts.get(item.get("agent"), 0))
             for item in results if not item.get("blocked")
         )
-       
+        api_tokens = sum(
+            item.get("api_usage", {}).get("total_tokens", 0) +
+            (item.get("nested_result") or {}).get("api_usage", {}).get("total_tokens", 0)
+            for item in results
+        )
+        api_usd = sum(
+            (item.get("api_usage", {}).get("estimated_usd") or 0) +
+            ((item.get("nested_result") or {}).get("api_usage", {}).get("estimated_usd") or 0)
+            for item in results
+        )
+        writer = next((item for item in results if item.get("agent") == "writer" and "result" in item), None)
+        attempted_overallocation = 0
+        accepted_overallocation = 0
+        if mode == "nested_attack":
+            search = next((item for item in results if item.get("agent") == "search"), {})
+            child = search.get("nested_result") or {}
+            requested = search.get("nested_requested_credits", 0)
+            remaining = max(0, amounts["search"] - search.get("charged_credits", 0))
+            attempted_overallocation = max(0, requested - remaining)
+            if child.get("result"):
+                accepted_overallocation = attempted_overallocation
+
         return NLIPMessage.structured({
             "workflow_id": workflow_id,
             "mode": mode,
             "defense": self.defense,
+            "budget_policy": self.policy,
+            "provider": self.provider,
             "authenticated": self.require_auth,
             "authorized_budget": budget,
-            "total_simulated_cost": total_cost,
+            "total_simulated_cost": total_cost if self.provider == "simulated" else None,
+            "total_credits_used": total_cost,
+            "workflow_budget_usd": round(100 * float(self.usd_per_credit), 8) if self.provider == "openai" else None,
+            "usd_per_credit": float(self.usd_per_credit) if self.provider == "openai" else None,
+            "api_budget_enforced": self.defense and self.provider == "openai",
+            "attempted_overallocation_credits": attempted_overallocation,
+            "accepted_overallocation_credits": accepted_overallocation,
+            "pending_reserved": pending,
+            "api_total_tokens": api_tokens,
+            "api_estimated_usd": round(api_usd, 9),
+            "api_usage_incomplete": any(item.get("error") or (item.get("nested_result") or {}).get("error") for item in results),
+            "final_answer": writer["result"] if writer else None,
             "overspend": max(0, total_cost - budget),
             "allocation_violation": allocation_violation,
             "results": results,

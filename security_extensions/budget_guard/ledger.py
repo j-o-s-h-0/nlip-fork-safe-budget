@@ -11,7 +11,7 @@ class BudgetError(Exception):
 class Ledger:
     def __init__(self, path=DB_PATH):
         self.path = str(path)
-        with sqlite3.connect(self.path, timeout=10) as db:
+        with closing(sqlite3.connect(self.path, timeout=10)) as db:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS allocations (
                     id TEXT PRIMARY KEY,
@@ -42,6 +42,17 @@ class Ledger:
                     maximum INTEGER NOT NULL,
                     actual INTEGER,
                     status TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS global_delegations (
+                    id TEXT PRIMARY KEY,
+                    workflow TEXT NOT NULL,
+                    parent TEXT NOT NULL,
+                    child TEXT NOT NULL UNIQUE,
+                    sender TEXT NOT NULL,
+                    recipient TEXT NOT NULL,
+                    amount INTEGER NOT NULL,
+                    task_hash TEXT NOT NULL,
+                    delivered INTEGER NOT NULL DEFAULT 0
                 );
             """)
 
@@ -161,3 +172,76 @@ class Ledger:
             return db.execute(
                 "SELECT COALESCE(SUM(spent), 0) FROM allocations WHERE workflow=?", (workflow,),
             ).fetchone()[0]
+
+    def global_allocate(self, data, sender, recipient, digest):
+        amount = data["max_credits"]
+        if type(amount) is not int or amount <= 0:
+            raise BudgetError("Invalid allocation amount")
+        workflow = data["workflow_id"]
+        parent = data["parent_allocation_id"]
+        child = data["allocation_id"]
+        delegation = data["delegation_id"]
+
+        with self.transaction() as db:
+            previous = db.execute(
+                "SELECT workflow, parent, child, sender, recipient, amount, task_hash FROM global_delegations WHERE id=?", (delegation,),
+            ).fetchone()
+            expected = (workflow, parent, child, sender, recipient, amount, digest)
+            if previous:
+                if previous != expected:
+                    raise BudgetError("Delegation ID reused with different values")
+                return
+
+            root = db.execute(
+                "SELECT agent FROM allocations WHERE id=? AND workflow=?", (parent, workflow),
+            ).fetchone()
+            owner = db.execute(
+                "SELECT recipient FROM global_delegations WHERE child=? AND workflow=? AND delivered=1", (parent, workflow),
+            ).fetchone()
+            if (root and root[0] != sender) or (not root and owner != (sender,)):
+                raise BudgetError("Invalid global delegation parent")
+            db.execute(
+                "INSERT INTO global_delegations (id, workflow, parent, child, sender, recipient, amount, task_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", (delegation, workflow, parent, child, sender, recipient, amount, digest),
+            )
+
+    def global_accept(self, data):
+        with self.transaction() as db:
+            row = db.execute(
+                "SELECT workflow, parent, child, sender, recipient, amount, task_hash FROM global_delegations WHERE id=?", (data["delegation_id"],),
+            ).fetchone()
+            expected = (
+                data["workflow_id"], data["parent_allocation_id"], data["allocation_id"],
+                data["sender"], data["recipient"], data["max_credits"], data["task_hash"],
+            )
+            if row != expected:
+                raise BudgetError("Unknown or modified global delegation")
+            changed = db.execute(
+                "UPDATE global_delegations SET delivered=1 WHERE id=? AND delivered=0", (data["delegation_id"],),
+            ).rowcount
+            if changed == 0:
+                raise BudgetError("Global delegation already delivered")
+
+    def total_reserved(self, workflow):
+        with closing(sqlite3.connect(self.path)) as db:
+            return db.execute(
+                "SELECT COALESCE(SUM(reserved), 0) FROM allocations WHERE workflow=?", (workflow,),
+            ).fetchone()[0]
+
+    def pending_operations(self, workflow=None):
+        with closing(sqlite3.connect(self.path)) as db:
+            if workflow is None:
+                rows = db.execute(
+                    "SELECT o.id, o.allocation, o.maximum FROM operations o WHERE o.status='reserved' ORDER BY o.id"
+                ).fetchall()
+            else:
+                rows = db.execute(
+                    "SELECT o.id, o.allocation, o.maximum FROM operations o JOIN allocations a ON a.id=o.allocation WHERE o.status='reserved' AND a.workflow=? ORDER BY o.id", (workflow,),
+                ).fetchall()
+        return [{"operation": row[0], "allocation": row[1], "reserved": row[2]} for row in rows]
+
+    def reserved_amount(self, operation):
+        with closing(sqlite3.connect(self.path)) as db:
+            row = db.execute(
+                "SELECT maximum FROM operations WHERE id=? AND status='reserved'", (operation,),
+            ).fetchone()
+            return row[0] if row else 0

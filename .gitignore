@@ -13,3 +13,5 @@ budget.sqlite3*
 .budget_secret
 .auth_secret
 .web_session_secret
+
+adversarial_tests/results/tmp/
